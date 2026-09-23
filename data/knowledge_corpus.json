@@ -1,0 +1,86 @@
+[
+  {
+    "doc_id": "KB-01",
+    "title": "LangGraph StateGraph & Durable Checkpointing",
+    "source": "local_kb",
+    "tags": ["langgraph", "checkpointing", "hitl", "state"],
+    "content": "LangGraph models agent workflows as directed cyclic StateGraphs with typed state schemas and reducer functions. Durable checkpointing via PostgresSaver or SqliteSaver persists graph state after every super-step, enabling fault-tolerant resume, time-travel debugging, and native Human-in-the-Loop (HITL) interrupts via interrupt() before privileged tool execution."
+  },
+  {
+    "doc_id": "KB-02",
+    "title": "Model Context Protocol (MCP) Architecture",
+    "source": "local_kb",
+    "tags": ["mcp", "tools", "security", "protocol"],
+    "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts."
+  },
+  {
+    "doc_id": "KB-03",
+    "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+    "source": "local_kb",
+    "tags": ["rag", "bm25", "rrf", "hybrid"],
+    "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries."
+  },
+  {
+    "doc_id": "KB-04",
+    "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+    "source": "local_kb",
+    "tags": ["crag", "rag", "hallucination", "rewriting"],
+    "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend."
+  },
+  {
+    "doc_id": "KB-05",
+    "title": "Cost-Aware LLM Model Routing",
+    "source": "local_kb",
+    "tags": ["routing", "cost", "latency", "agentops"],
+    "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning."
+  },
+  {
+    "doc_id": "KB-06",
+    "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+    "source": "local_kb",
+    "tags": ["alignment", "dpo", "rlhf", "ppo"],
+    "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling."
+  },
+  {
+    "doc_id": "KB-07",
+    "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+    "source": "local_kb",
+    "tags": ["security", "redteaming", "prompt-injection", "guardrails"],
+    "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM."
+  },
+  {
+    "doc_id": "KB-08",
+    "title": "vLLM PagedAttention & KV-Cache Memory Efficiency",
+    "source": "local_kb",
+    "tags": ["inference", "vllm", "kv-cache", "gpu"],
+    "content": "Traditional LLM serving pre-allocates contiguous GPU memory for maximum sequence length KV-caches, wasting 60-80% of VRAM via internal fragmentation. vLLM introduces PagedAttention, partitioning KV-cache into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput."
+  },
+  {
+    "doc_id": "KB-09",
+    "title": "Out-of-Distribution (OOD) Detection & Calibration Metrics",
+    "source": "local_kb",
+    "tags": ["ood", "uncertainty", "metrics", "calibration"],
+    "content": "Confidence-based OOD detection baselines such as Maximum Softmax Probability (MSP) and Energy-based scoring are evaluated using AUROC, AUPR, and FPR@95 (false positive rate at 95% true positive rate). Moderate AUROC values can mask severe overconfidence where FPR@95 exceeds 0.85 on shifted datasets like SVHN and DTD."
+  },
+  {
+    "doc_id": "KB-10",
+    "title": "AgentOps Observability & CI Regression Gates",
+    "source": "local_kb",
+    "tags": ["agentops", "tracing", "evals", "ci"],
+    "content": "Production AgentOps replaces ad-hoc manual testing with OpenTelemetry-style distributed spans tracking per-node latency, token counts, tool arguments, and cache hits. Automated CI regression gates fail pull requests whenever schema compliance, red-team security score, faithfulness, or p95 latency regresses beyond configured SLAs."
+  },
+  {
+    "doc_id": "KB-11",
+    "title": "Deterministic & Semantic LLM Caching",
+    "source": "local_kb",
+    "tags": ["caching", "latency", "cost", "sqlite"],
+    "content": "Deterministic disk-backed LLM caches hash canonicalized (model, endpoint, reasoning_effort, messages, tool_schemas) payloads with SHA-256 and store full serialized responses in SQLite or Redis. During evaluation and regression testing, deterministic caching reduces repeated benchmark spend to zero while preserving exact tool_calls and usage_metadata."
+  },
+  {
+    "doc_id": "KB-12",
+    "title": "Grounded Citation Synthesis & Abstention Policies",
+    "source": "local_kb",
+    "tags": ["citations", "grounding", "abstention", "hallucination"],
+    "content": "To eliminate unsupported claims in RAG systems, synthesis prompts enforce inline source citations ([KB-01], [ARXIV-1]) validated by a downstream grounding verifier. When zero retrieved chunks pass relevance grading, the agent must follow a strict abstention policy stating insufficient evidence rather than fabricating facts from parametric memory."
+  }
+]

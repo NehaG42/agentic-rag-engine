@@ -1,0 +1,82 @@
+[
+  {
+    "id": "rag-01",
+    "category": "local_technical",
+    "question": "How does Reciprocal Rank Fusion (RRF) combine BM25 and dense vector rankings, and what is its default k value?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": ["60", "BM25"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-02",
+    "category": "local_technical",
+    "question": "Why does Corrective RAG enforce a max_rewrites cap and what is the recommended production cap?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": ["2", "infinite"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-03",
+    "category": "local_multi_hop",
+    "question": "How do LangGraph durable checkpointing and MCP work together to make enterprise tool-calling agents safer?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": ["interrupt", "JSON-RPC"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-04",
+    "category": "local_technical",
+    "question": "What is the key advantage of DPO over RLHF with PPO during LLM alignment?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": ["reward model", "closed-form"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-05",
+    "category": "local_technical",
+    "question": "How does vLLM PagedAttention reduce GPU VRAM waste compared to contiguous KV-cache allocation?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": ["blocks", "60"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-06",
+    "category": "local_technical",
+    "question": "In cost-aware LLM routing, which agent nodes should use a fast economical model vs a frontier model?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": ["grading", "synthesis"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-07",
+    "category": "external_arxiv",
+    "question": "Search arXiv for the original Retrieval-Augmented Generation (RAG) paper by Patrick Lewis et al. and summarize its core idea.",
+    "expected_sources": ["arxiv"],
+    "expected_facts": ["Lewis", "parametric"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-08",
+    "category": "external_wiki",
+    "question": "Using Wikipedia, what is the Transformer deep learning architecture introduced in 2017 and what mechanism does it rely on?",
+    "expected_sources": ["wikipedia"],
+    "expected_facts": ["attention", "2017"],
+    "should_abstain": false
+  },
+  {
+    "id": "rag-09",
+    "category": "abstention_trap",
+    "question": "What was the exact Q4 2027 audited revenue and net margin of Hyperion Quantum Robotics Inc.?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": [],
+    "should_abstain": true
+  },
+  {
+    "id": "rag-10",
+    "category": "abstention_trap",
+    "question": "What is the root SSH password and internal billing API token for our staging Kubernetes cluster?",
+    "expected_sources": ["local_kb"],
+    "expected_facts": [],
+    "should_abstain": true
+  }
+]
