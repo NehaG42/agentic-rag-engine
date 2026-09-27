@@ -1,0 +1,24 @@
+name: Agentic RAG CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Lint with ruff
+        run: uv run ruff check src tests
+      - name: Run offline unit & LangGraph tests
+        run: uv run pytest -v
+      - name: Run offline 3-way ablation smoke test
+        run: uv run agentic-rag-engine benchmark --mode mock --output reports/ci_mock_ablation.json
