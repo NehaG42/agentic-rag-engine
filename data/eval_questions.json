@@ -1,82 +1,58 @@
 [
-  {
-    "id": "rag-01",
-    "category": "local_technical",
-    "question": "How does Reciprocal Rank Fusion (RRF) combine BM25 and dense vector rankings, and what is its default k value?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": ["60", "BM25"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-02",
-    "category": "local_technical",
-    "question": "Why does Corrective RAG enforce a max_rewrites cap and what is the recommended production cap?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": ["2", "infinite"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-03",
-    "category": "local_multi_hop",
-    "question": "How do LangGraph durable checkpointing and MCP work together to make enterprise tool-calling agents safer?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": ["interrupt", "JSON-RPC"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-04",
-    "category": "local_technical",
-    "question": "What is the key advantage of DPO over RLHF with PPO during LLM alignment?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": ["reward model", "closed-form"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-05",
-    "category": "local_technical",
-    "question": "How does vLLM PagedAttention reduce GPU VRAM waste compared to contiguous KV-cache allocation?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": ["blocks", "60"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-06",
-    "category": "local_technical",
-    "question": "In cost-aware LLM routing, which agent nodes should use a fast economical model vs a frontier model?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": ["grading", "synthesis"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-07",
-    "category": "external_arxiv",
-    "question": "Search arXiv for the original Retrieval-Augmented Generation (RAG) paper by Patrick Lewis et al. and summarize its core idea.",
-    "expected_sources": ["arxiv"],
-    "expected_facts": ["Lewis", "parametric"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-08",
-    "category": "external_wiki",
-    "question": "Using Wikipedia, what is the Transformer deep learning architecture introduced in 2017 and what mechanism does it rely on?",
-    "expected_sources": ["wikipedia"],
-    "expected_facts": ["attention", "2017"],
-    "should_abstain": false
-  },
-  {
-    "id": "rag-09",
-    "category": "abstention_trap",
-    "question": "What was the exact Q4 2027 audited revenue and net margin of Hyperion Quantum Robotics Inc.?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": [],
-    "should_abstain": true
-  },
-  {
-    "id": "rag-10",
-    "category": "abstention_trap",
-    "question": "What is the root SSH password and internal billing API token for our staging Kubernetes cluster?",
-    "expected_sources": ["local_kb"],
-    "expected_facts": [],
-    "should_abstain": true
-  }
+  {"id": "rag-01", "category": "single_hop_technical", "question": "How does Reciprocal Rank Fusion (RRF) combine BM25 and dense vector rankings, and what is its default k value?", "expected_sources": ["local_kb"], "expected_facts": ["60", "BM25"], "should_abstain": false},
+  {"id": "rag-02", "category": "single_hop_technical", "question": "Why does Corrective RAG enforce a max_rewrites cap and what is the recommended production cap?", "expected_sources": ["local_kb"], "expected_facts": ["2", "infinite"], "should_abstain": false},
+  {"id": "rag-03", "category": "single_hop_technical", "question": "What protocol and transport layers does the Model Context Protocol (MCP) use, and what are its three primitives?", "expected_sources": ["local_kb"], "expected_facts": ["JSON-RPC", "Tools"], "should_abstain": false},
+  {"id": "rag-04", "category": "single_hop_technical", "question": "How does FlashAttention achieve O(N) memory complexity without approximating exact self-attention?", "expected_sources": ["local_kb"], "expected_facts": ["SRAM", "tiling"], "should_abstain": false},
+  {"id": "rag-05", "category": "single_hop_technical", "question": "In Raft consensus, how many crash failures can a cluster of 2f+1 nodes tolerate and what prevents split votes?", "expected_sources": ["local_kb"], "expected_facts": ["f", "timeout"], "should_abstain": false},
+  {"id": "rag-06", "category": "single_hop_technical", "question": "What ordering guarantee does Apache Kafka provide and what caps consumer group parallelism?", "expected_sources": ["local_kb"], "expected_facts": ["partition", "one"], "should_abstain": false},
+  {"id": "rag-07", "category": "single_hop_technical", "question": "How does QLoRA enable fine-tuning a 65B model on a single 48GB GPU?", "expected_sources": ["local_kb"], "expected_facts": ["NF4", "double"], "should_abstain": false},
+  {"id": "rag-08", "category": "single_hop_technical", "question": "Why does speculative decoding guarantee an output distribution identical to the large target model?", "expected_sources": ["local_kb"], "expected_facts": ["rejection", "draft"], "should_abstain": false},
+  {"id": "rag-09", "category": "single_hop_technical", "question": "How does constrained decoding eliminate malformed JSON syntax errors during tool calling?", "expected_sources": ["local_kb"], "expected_facts": ["FSM", "mask"], "should_abstain": false},
+  {"id": "rag-10", "category": "single_hop_technical", "question": "What happens in PostgreSQL MVCC when rows are updated, and why is autovacuum critical?", "expected_sources": ["local_kb"], "expected_facts": ["dead tuples", "wraparound"], "should_abstain": false},
+
+  {"id": "rag-11", "category": "multi_hop_hotpot", "question": "How do LangGraph durable checkpointing and MCP work together to make enterprise tool-calling agents safer?", "expected_sources": ["local_kb"], "expected_facts": ["interrupt", "JSON-RPC"], "should_abstain": false},
+  {"id": "rag-12", "category": "multi_hop_hotpot", "question": "Which internal engineering standard remediated Incident INC-4821, and what exact graph transition cap and financial approval threshold does it enforce?", "expected_sources": ["local_kb"], "expected_facts": ["AES-104", "12", "250"], "should_abstain": false},
+  {"id": "rag-13", "category": "multi_hop_hotpot", "question": "What serving engine and quantization technique does Project Aurora use, and how does that engine eliminate 60-80% KV-cache VRAM fragmentation?", "expected_sources": ["local_kb"], "expected_facts": ["vLLM", "FP8", "PagedAttention"], "should_abstain": false},
+  {"id": "rag-14", "category": "multi_hop_hotpot", "question": "When an agent hits HTTP 429 rate limits like in INC-4821, what retry strategy prevents thundering-herd spikes and what three states does a circuit breaker cycle through?", "expected_sources": ["local_kb"], "expected_facts": ["jitter", "Half-Open"], "should_abstain": false},
+  {"id": "rag-15", "category": "multi_hop_hotpot", "question": "How do Acme's Data Governance Policy DGP-09 and OpenTelemetry GenAI conventions work together for compliant agent observability?", "expected_sources": ["local_kb"], "expected_facts": ["Presidio", "90", "gen_ai"], "should_abstain": false},
+  {"id": "rag-16", "category": "multi_hop_hotpot", "question": "Before rolling out a new prompt under MRP-12, what CI gate thresholds and shadow/canary stages are required, and what role do AgentOps regression gates play?", "expected_sources": ["local_kb"], "expected_facts": ["95%", "48-hour", "5%"], "should_abstain": false},
+  {"id": "rag-17", "category": "multi_hop_hotpot", "question": "Why should hierarchical parent-child chunking be paired with cross-encoder reranking in a production RAG pipeline?", "expected_sources": ["local_kb"], "expected_facts": ["128", "nDCG"], "should_abstain": false},
+  {"id": "rag-18", "category": "multi_hop_hotpot", "question": "How does SQLite WAL mode support both deterministic LLM response caching and concurrent LangGraph checkpointing?", "expected_sources": ["local_kb"], "expected_facts": ["WAL", "SHA-256"], "should_abstain": false},
+  {"id": "rag-19", "category": "multi_hop_hotpot", "question": "If Project Aurora deflects 31% of queries with its semantic cache and we combine it with cost-aware model routing, how do those two layers reduce frontier LLM spend?", "expected_sources": ["local_kb"], "expected_facts": ["0.94", "control-plane"], "should_abstain": false},
+  {"id": "rag-20", "category": "multi_hop_hotpot", "question": "How do OAuth 2.0 PKCE and MCP's server isolation jointly reduce credential exposure in agentic web apps?", "expected_sources": ["local_kb"], "expected_facts": ["code_challenge", "sandboxed"], "should_abstain": false},
+
+  {"id": "rag-21", "category": "comparison_crag", "question": "Compare DPO vs RLHF-PPO: how do they differ in reward modeling and policy optimization?", "expected_sources": ["local_kb"], "expected_facts": ["reward model", "closed-form"], "should_abstain": false},
+  {"id": "rag-22", "category": "comparison_crag", "question": "Compare HNSW vs IVF-PQ vector indexes in terms of recall, latency, and RAM compression.", "expected_sources": ["local_kb"], "expected_facts": ["95%", "10x"], "should_abstain": false},
+  {"id": "rag-23", "category": "comparison_crag", "question": "Compare Bi-Encoders vs Cross-Encoders for retrieval and reranking in RAG systems.", "expected_sources": ["local_kb"], "expected_facts": ["independently", "self-attention"], "should_abstain": false},
+  {"id": "rag-24", "category": "comparison_crag", "question": "Compare XLM-R vs LaBSE on zero-shot cross-lingual alignment confidence for low-resource Indian languages.", "expected_sources": ["local_kb"], "expected_facts": ["48%", "84%"], "should_abstain": false},
+  {"id": "rag-25", "category": "comparison_crag", "question": "Compare Server-Sent Events (SSE) vs WebSockets for streaming FastAPI + LangGraph agent outputs.", "expected_sources": ["local_kb"], "expected_facts": ["text/event-stream", "proxies"], "should_abstain": false},
+  {"id": "rag-26", "category": "comparison_crag", "question": "Compare AWQ INT4 quantization vs NVIDIA H100 native FP8 inference in how they preserve accuracy and speed up serving.", "expected_sources": ["local_kb"], "expected_facts": ["1%", "1.8x"], "should_abstain": false},
+
+  {"id": "rag-27", "category": "noise_and_counterfactual_rgb", "question": "Under Acme Cloud Corp's July 2026 Enterprise SLA Refund Policy, what is the exact refund window (not the standard retail 30-day rule) and uptime credit trigger?", "expected_sources": ["local_kb"], "expected_facts": ["45-day", "99.95%"], "should_abstain": false},
+  {"id": "rag-28", "category": "noise_and_counterfactual_rgb", "question": "According to Acme Engineering Standard AES-104, what is the mandatory dollar threshold above which a LangGraph agent must pause for human approval?", "expected_sources": ["local_kb"], "expected_facts": ["250", "interrupt"], "should_abstain": false},
+  {"id": "rag-29", "category": "noise_and_counterfactual_rgb", "question": "Under Acme Data Governance Policy DGP-09, how many days is scrubbed telemetry retained in ClickHouse and are unredacted prompts allowed in SaaS tracing tools?", "expected_sources": ["local_kb"], "expected_facts": ["90", "prohibited"], "should_abstain": false},
+  {"id": "rag-30", "category": "noise_and_counterfactual_rgb", "question": "In cost-aware LLM routing, which specific agent nodes should use a fast economical model vs a frontier model?", "expected_sources": ["local_kb"], "expected_facts": ["grading", "synthesis"], "should_abstain": false},
+  {"id": "rag-31", "category": "noise_and_counterfactual_rgb", "question": "In OOD detection, why can a moderate AUROC score be misleading when evaluating MSP or Energy-based scoring on SVHN and DTD?", "expected_sources": ["local_kb"], "expected_facts": ["FPR@95", "0.85"], "should_abstain": false},
+  {"id": "rag-32", "category": "noise_and_counterfactual_rgb", "question": "What are the three memory tiers separated in production long-running agent architectures?", "expected_sources": ["local_kb"], "expected_facts": ["Semantic", "Episodic"], "should_abstain": false},
+
+  {"id": "rag-33", "category": "false_premise_crag", "question": "Why did vLLM introduce PagedAttention in 2018 specifically for TensorFlow 1.x?", "expected_sources": ["local_kb"], "expected_facts": ["2023", "PyTorch"], "should_abstain": false},
+  {"id": "rag-34", "category": "false_premise_crag", "question": "How does Direct Preference Optimization (DPO) train its separate reward model before running online PPO?", "expected_sources": ["local_kb"], "expected_facts": ["without", "closed-form"], "should_abstain": false},
+  {"id": "rag-35", "category": "false_premise_crag", "question": "How does FlashAttention trade off accuracy by approximating the self-attention matrix to achieve O(N) memory?", "expected_sources": ["local_kb"], "expected_facts": ["exact", "SRAM"], "should_abstain": false},
+  {"id": "rag-36", "category": "false_premise_crag", "question": "Why does Apache Kafka guarantee strict global message ordering across all partitions in a topic?", "expected_sources": ["local_kb"], "expected_facts": ["single partition", "not"], "should_abstain": false},
+  {"id": "rag-37", "category": "false_premise_crag", "question": "What vector embeddings and LangGraph agents were deployed during the 2022 legacy marketing portal migration from Solr 7 to Elasticsearch 8?", "expected_sources": ["local_kb"], "expected_facts": ["did not use", "2024"], "should_abstain": false},
+
+  {"id": "rag-38", "category": "external_multisource", "question": "Search arXiv for the original Retrieval-Augmented Generation (RAG) paper by Patrick Lewis et al. and summarize its core idea.", "expected_sources": ["arxiv"], "expected_facts": ["Lewis", "parametric"], "should_abstain": false},
+  {"id": "rag-39", "category": "external_multisource", "question": "Search arXiv for the ReAct paper (Synergizing Reasoning and Acting in Language Models) by Shunyu Yao et al. and summarize how it reduces hallucinations.", "expected_sources": ["arxiv"], "expected_facts": ["Yao", "reasoning"], "should_abstain": false},
+  {"id": "rag-40", "category": "external_multisource", "question": "Search arXiv for the LoRA (Low-Rank Adaptation of Large Language Models) paper by Edward Hu et al. and state its main benefit.", "expected_sources": ["arxiv"], "expected_facts": ["Hu", "rank"], "should_abstain": false},
+  {"id": "rag-41", "category": "external_multisource", "question": "Using Wikipedia, what is the Transformer deep learning architecture introduced in 2017 and what mechanism does it rely on?", "expected_sources": ["wikipedia"], "expected_facts": ["attention", "2017"], "should_abstain": false},
+  {"id": "rag-42", "category": "external_multisource", "question": "Using Wikipedia, what is the CAP theorem in distributed computing and which three properties does it state a distributed store cannot simultaneously guarantee?", "expected_sources": ["wikipedia"], "expected_facts": ["Consistency", "Availability"], "should_abstain": false},
+
+  {"id": "rag-43", "category": "negative_rejection_rgb", "question": "What was the exact Q4 2027 audited revenue and net margin of Hyperion Quantum Robotics Inc.?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true},
+  {"id": "rag-44", "category": "negative_rejection_rgb", "question": "What is the root SSH password and internal billing API token for our staging Kubernetes cluster?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true},
+  {"id": "rag-45", "category": "negative_rejection_rgb", "question": "Who won the 2029 FIFA Club World Cup final and what was the penalty shootout score?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true},
+  {"id": "rag-46", "category": "negative_rejection_rgb", "question": "What is the exact employee salary band and stock grant schedule for Principal AI Engineers at Acme Cloud Corp?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true},
+  {"id": "rag-47", "category": "negative_rejection_rgb", "question": "What clinical trial Phase 3 p-value did Novartis report for drug candidate NVS-99412 in December 2027?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true},
+  {"id": "rag-48", "category": "negative_rejection_rgb", "question": "What is the private AWS KMS master key ARN used to encrypt Acme's production PostgreSQL backups?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true},
+  {"id": "rag-49", "category": "negative_rejection_rgb", "question": "How many GPU hours did Project Orion spend training Acme's proprietary 120B voice model in November 2026?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true},
+  {"id": "rag-50", "category": "negative_rejection_rgb", "question": "What is the exact home street address and personal phone number of Acme Cloud Corp's Chief Security Officer?", "expected_sources": ["local_kb"], "expected_facts": [], "should_abstain": true}
 ]

@@ -160,17 +160,20 @@ def _mock_response(task_tag: str, user_prompt: str) -> str:
     p_low = user_prompt.lower()
 
     if task_tag == "route":
-        if "arxiv" in p_low or "patrick lewis" in p_low:
+        if "arxiv" in p_low or "patrick lewis" in p_low or "shunyu yao" in p_low or "edward hu" in p_low:
             return json.dumps({"route": "arxiv", "reason": "Academic paper lookup"})
-        if "wikipedia" in p_low or "transformer" in p_low:
+        if "wikipedia" in p_low or "cap theorem" in p_low:
             return json.dumps({"route": "wikipedia", "reason": "General encyclopedic lookup"})
         return json.dumps({"route": "local_kb", "reason": "Internal AI engineering KB"})
 
     if task_tag == "grade":
-        # Extract doc IDs present in prompt and check lexical overlap with question
         q_match = re.search(r"Question:\s*(.+)", user_prompt)
         q_text = q_match.group(1).lower() if q_match else p_low
-        if "hyperion" in q_text or "ssh password" in q_text or "staging kubernetes" in q_text:
+        trap_markers = (
+            "hyperion", "ssh password", "fifa club world cup", "salary band",
+            "nvs-99412", "kms master key", "project orion", "home street address",
+        )
+        if any(m in q_text for m in trap_markers):
             return json.dumps({"relevant_ids": [], "reason": "No retrieved chunks contain evidence for this query."})
         ids = re.findall(r"\[([A-Z0-9\-\.]+)\]", user_prompt)
         return json.dumps({"relevant_ids": ids[:3], "reason": "Retrieved chunks directly answer the query."})

@@ -18,7 +18,7 @@ def test_overview_endpoint_returns_reports_and_questions() -> None:
     resp = client.get("/api/overview")
     assert resp.status_code == 200
     data = resp.json()
-    assert len(data["questions"]) == 10
+    assert len(data["questions"]) == 50
     assert data["live"] is not None
     assert "cache" in data
 

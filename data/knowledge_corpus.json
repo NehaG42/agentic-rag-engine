@@ -11,7 +11,7 @@
     "title": "Model Context Protocol (MCP) Architecture",
     "source": "local_kb",
     "tags": ["mcp", "tools", "security", "protocol"],
-    "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts."
+    "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC 2.0 protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts."
   },
   {
     "doc_id": "KB-03",
@@ -53,7 +53,7 @@
     "title": "vLLM PagedAttention & KV-Cache Memory Efficiency",
     "source": "local_kb",
     "tags": ["inference", "vllm", "kv-cache", "gpu"],
-    "content": "Traditional LLM serving pre-allocates contiguous GPU memory for maximum sequence length KV-caches, wasting 60-80% of VRAM via internal fragmentation. vLLM introduces PagedAttention, partitioning KV-cache into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput."
+    "content": "Introduced in 2023 by UC Berkeley researchers for PyTorch-based LLM serving, vLLM addresses GPU VRAM waste where contiguous KV-cache pre-allocation loses 60-80% of memory to internal fragmentation. PagedAttention partitions KV-caches into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput."
   },
   {
     "doc_id": "KB-09",
@@ -82,5 +82,201 @@
     "source": "local_kb",
     "tags": ["citations", "grounding", "abstention", "hallucination"],
     "content": "To eliminate unsupported claims in RAG systems, synthesis prompts enforce inline source citations ([KB-01], [ARXIV-1]) validated by a downstream grounding verifier. When zero retrieved chunks pass relevance grading, the agent must follow a strict abstention policy stating insufficient evidence rather than fabricating facts from parametric memory."
+  },
+  {
+    "doc_id": "KB-13",
+    "title": "FlashAttention IO-Aware Exact Attention",
+    "source": "local_kb",
+    "tags": ["flashattention", "gpu", "sram", "attention"],
+    "content": "FlashAttention accelerates Transformer self-attention by tiling Q, K, and V matrices into fast on-chip GPU SRAM instead of materializing the quadratic N x N attention matrix in slower HBM (High Bandwidth Memory). It computes exact attention (zero approximation error) with O(N) memory complexity using online softmax rescaling, achieving 2x-4x wall-clock speedups."
+  },
+  {
+    "doc_id": "KB-14",
+    "title": "HNSW vs IVF-PQ Vector Indexing Trade-offs",
+    "source": "local_kb",
+    "tags": ["vector-db", "hnsw", "ivf-pq", "ann"],
+    "content": "Hierarchical Navigable Small World (HNSW) graphs deliver high recall (>95%) and sub-10ms query latency but consume high RAM because full float32 vectors and multi-layer neighbor graphs stay in memory. Inverted File with Product Quantization (IVF-PQ) compresses vectors into codebook centroids, cutting RAM usage by 10x-32x at the cost of lower recall unless paired with reranking."
+  },
+  {
+    "doc_id": "KB-15",
+    "title": "LoRA & QLoRA Parameter-Efficient Fine-Tuning",
+    "source": "local_kb",
+    "tags": ["lora", "qlora", "fine-tuning", "nf4"],
+    "content": "Low-Rank Adaptation (LoRA) freezes pretrained weights W and injects trainable rank-r decomposition matrices A and B (delta_W = B*A) into attention projections, reducing trainable parameters by >99%. QLoRA extends LoRA by quantizing the frozen base model to 4-bit NormalFloat (NF4) with double quantization and paged optimizers, enabling 65B fine-tuning on a single 48GB GPU."
+  },
+  {
+    "doc_id": "KB-16",
+    "title": "Speculative Decoding for Low-Latency LLM Serving",
+    "source": "local_kb",
+    "tags": ["speculative-decoding", "inference", "latency", "draft-model"],
+    "content": "Speculative decoding uses a small fast draft model to propose K candidate tokens autoregressively, then verifies all K tokens in a single parallel forward pass of the large target model. Via rejection sampling, speculative decoding guarantees a mathematically identical output distribution to the target model while delivering 1.8x-2.5x lower token latency."
+  },
+  {
+    "doc_id": "KB-17",
+    "title": "Raft Consensus Algorithm & Leader Election",
+    "source": "local_kb",
+    "tags": ["raft", "consensus", "distributed-systems", "quorum"],
+    "content": "Raft achieves fault-tolerant state machine replication across N nodes by decomposing consensus into Leader Election, Log Replication, and Safety. A cluster of 2f+1 nodes tolerates up to f crash failures because every leader election and log commit requires a strict majority quorum of f+1 nodes. Randomized election timeouts (typically 150-300ms) prevent split votes."
+  },
+  {
+    "doc_id": "KB-18",
+    "title": "PostgreSQL MVCC, Vacuuming & Transaction Isolation",
+    "source": "local_kb",
+    "tags": ["postgresql", "mvcc", "vacuum", "databases"],
+    "content": "PostgreSQL uses Multi-Version Concurrency Control (MVCC) so readers never block writers and writers never block readers. Updates create new tuple versions rather than overwriting in place, leaving dead tuples that autovacuum must reclaim to prevent table bloat and Transaction ID (XID) wraparound. Default isolation level is Read Committed."
+  },
+  {
+    "doc_id": "KB-19",
+    "title": "Kubernetes Horizontal Pod Autoscaler (HPA) & PodDisruptionBudgets",
+    "source": "local_kb",
+    "tags": ["kubernetes", "hpa", "pdb", "autoscaling"],
+    "content": "Kubernetes Horizontal Pod Autoscaler (HPA) scales Deployment replicas based on CPU, memory, or custom Prometheus metrics (such as queue depth or GPU utilization) using desiredReplicas = ceil(currentReplicas * (currentMetric / targetMetric)). PodDisruptionBudgets (PDB) set minAvailable or maxUnavailable bounds so voluntary node drains never take down all serving pods simultaneously."
+  },
+  {
+    "doc_id": "KB-20",
+    "title": "Kafka Partitioning, Consumer Groups & Ordering Guarantees",
+    "source": "local_kb",
+    "tags": ["kafka", "streaming", "partitions", "ordering"],
+    "content": "Apache Kafka guarantees strict message ordering ONLY within a single partition, not across an entire topic. Producers route related events (e.g., same user_id or order_id) to the same partition via consistent key hashing. Within a consumer group, each partition is consumed by at most one consumer instance, capping parallelism at the topic's partition count."
+  },
+  {
+    "doc_id": "KB-21",
+    "title": "Circuit Breakers, Exponential Backoff & Jitter",
+    "source": "local_kb",
+    "tags": ["resilience", "circuit-breaker", "retries", "jitter"],
+    "content": "To prevent cascading failures when downstream LLM APIs or microservices degrade, production clients combine Circuit Breakers (Closed -> Open -> Half-Open states) with capped Exponential Backoff and Full Jitter. Full jitter randomizes retry sleep between 0 and min(cap, base * 2^attempt), eliminating synchronized thundering-herd retry spikes."
+  },
+  {
+    "doc_id": "KB-22",
+    "title": "OAuth 2.0 PKCE & Short-Lived JWT Best Practices",
+    "source": "local_kb",
+    "tags": ["oauth", "pkce", "jwt", "security"],
+    "content": "OAuth 2.0 with PKCE (Proof Key for Code Exchange, RFC 7636) prevents authorization-code interception attacks by binding the token exchange to a SHA-256 code_challenge derived from a client-side code_verifier. Production APIs pair short-lived signed JWT access tokens (5-15 minutes TTL) with rotating HttpOnly refresh tokens."
+  },
+  {
+    "doc_id": "KB-23",
+    "title": "Cross-Encoder Reranking vs Bi-Encoder Retrieval",
+    "source": "local_kb",
+    "tags": ["reranking", "cross-encoder", "bi-encoder", "rag"],
+    "content": "Bi-encoders embed queries and documents independently so document vectors can be precomputed and indexed for millisecond ANN retrieval, but miss fine-grained token-level interactions. Cross-encoders concatenate [query, document] and run full joint self-attention, yielding +8% to +15% higher nDCG@10 when reranking the top-20 candidates down to top-3."
+  },
+  {
+    "doc_id": "KB-24",
+    "title": "Chunking Strategies: Semantic vs Fixed-Token Sliding Windows",
+    "source": "local_kb",
+    "tags": ["chunking", "rag", "ingestion", "overlap"],
+    "content": "Fixed-token chunking (e.g., 512 tokens with 64-token overlap) is fast and predictable but can sever tables or multi-sentence arguments mid-thought. Hierarchical parent-child chunking indexes small 128-token child chunks for sharp retrieval precision while passing the enclosing 512-token parent chunk to the LLM for complete synthesis context."
+  },
+  {
+    "doc_id": "KB-25",
+    "title": "RAGTruth & RGB Evaluation Taxonomies",
+    "source": "local_kb",
+    "tags": ["evals", "ragtruth", "rgb", "crag"],
+    "content": "Modern RAG benchmarks evaluate four failure axes: RGB tests Noise Robustness, Negative Rejection (abstaining when context lacks the answer), Information Integration, and Counterfactual Robustness; RAGTruth annotates span-level hallucinations (fabrication, unsupported extrapolation, contradiction); Meta CRAG adds multi-hop, comparison, and false-premise queries."
+  },
+  {
+    "doc_id": "KB-26",
+    "title": "Internal Company Policy: Enterprise Refund Window Override (2026)",
+    "source": "local_kb",
+    "tags": ["policy", "refund", "counterfactual", "acme"],
+    "content": "Effective July 2026, Acme Cloud Corp updated its Enterprise SLA Refund Policy: while standard retail software offers a 30-day window, Acme Cloud Enterprise Tier customers receive a 45-day full refund window and a mandatory 99.95% uptime credit trigger (10% monthly credit if uptime drops below 99.95%)."
+  },
+  {
+    "doc_id": "KB-27",
+    "title": "Internal Engineering Standard: Maximum Agent Step & Token Budgets",
+    "source": "local_kb",
+    "tags": ["agentops", "budget", "counterfactual", "policy"],
+    "content": "Under Acme AI Engineering Standard AES-104 (updated Q3 2026), all production LangGraph agents must enforce a strict hard cap of 12 graph node transitions, a 25,000-token per-request budget, and mandatory human approval via LangGraph interrupt() for any financial action exceeding $250 USD."
+  },
+  {
+    "doc_id": "KB-28",
+    "title": "Internal Data Governance: PII Redaction & Retention Policy",
+    "source": "local_kb",
+    "tags": ["governance", "pii", "compliance", "policy"],
+    "content": "Under Acme Data Governance Policy DGP-09, raw LLM prompt traces containing customer PII must be scrubbed via Presidio regex+NER redaction before writing to ClickHouse observability tables. Scrubbed telemetry is retained for 90 days; unredacted prompts are strictly prohibited in third-party SaaS tracing platforms."
+  },
+  {
+    "doc_id": "KB-29",
+    "title": "Internal Architecture: Project Aurora Model Serving Stack",
+    "source": "local_kb",
+    "tags": ["aurora", "serving", "internal", "vllm"],
+    "content": "Project Aurora is Acme's internal inference platform serving Qwen-32B-Instruct on 4x H100 GPUs using vLLM with PagedAttention and FP8 KV-cache quantization. Aurora uses a Redis semantic cache (cosine threshold 0.94) that deflects 31% of repeated support queries and keeps p99 TTFT under 280ms."
+  },
+  {
+    "doc_id": "KB-30",
+    "title": "Internal Incident Postmortem: INC-4821 Runaway Agent Loop",
+    "source": "local_kb",
+    "tags": ["postmortem", "incident", "agentops", "loops"],
+    "content": "In Incident INC-4821 (August 2026), a support triage agent entered an unbounded retry loop after a CRM endpoint returned HTTP 429 without a circuit breaker, consuming 4.2M tokens ($84) in 11 minutes. Remediation added AES-104 step caps (12 transitions), duplicate-tool-call memory, and exponential backoff with full jitter."
+  },
+  {
+    "doc_id": "KB-31",
+    "title": "Distractor Note: Legacy 2022 Monolithic Search Migration",
+    "source": "local_kb",
+    "tags": ["legacy", "distractor", "search"],
+    "content": "In 2022, the legacy marketing portal migrated from Apache Solr 7 to Elasticsearch 8 for blog post tagging. That project did not use vector embeddings, LangGraph, or LLM reranking, and was retired in early 2024 when the marketing site moved to a static CDN."
+  },
+  {
+    "doc_id": "KB-32",
+    "title": "Distractor Note: Office Facilities & Bangalore Cafeteria Schedule",
+    "source": "local_kb",
+    "tags": ["facilities", "distractor", "office"],
+    "content": "The Bangalore Bellandur office cafeteria serves breakfast from 8:30 AM to 10:15 AM IST and lunch from 12:30 PM to 2:30 PM IST. Visitor Wi-Fi vouchers expire every 24 hours and are issued at the ground-floor reception desk."
+  },
+  {
+    "doc_id": "KB-33",
+    "title": "Multilingual Embedding Alignment: XLM-R vs LaBSE",
+    "source": "local_kb",
+    "tags": ["multilingual", "labse", "xlm-r", "embeddings"],
+    "content": "Language-agnostic BERT Sentence Embedding (LaBSE) trains with dual-encoder translation ranking loss across 109 languages, producing tightly aligned cross-lingual vector spaces. On low-resource Indian languages, zero-shot cross-lingual alignment confidence improves substantially from 48% with XLM-R to 84% with LaBSE when distilling CLIP visual-text spaces."
+  },
+  {
+    "doc_id": "KB-34",
+    "title": "Structured Outputs & Constrained Decoding (CFG / JSON Schema)",
+    "source": "local_kb",
+    "tags": ["structured-outputs", "fsm", "json-schema", "pydantic"],
+    "content": "Constrained decoding compiles a JSON Schema or Context-Free Grammar (CFG) into a finite-state machine (FSM) that masks invalid vocabulary tokens at every decoding step. Combined with Pydantic v2 post-validation, constrained decoding eliminates malformed JSON syntax errors and guarantees schema-compliant tool-calling arguments."
+  },
+  {
+    "doc_id": "KB-35",
+    "title": "Agentic Memory Tiers: Episodic, Semantic & Procedural Memory",
+    "source": "local_kb",
+    "tags": ["memory", "agents", "episodic", "semantic"],
+    "content": "Production long-running agents separate memory into three tiers: Short-term working state (current LangGraph thread checkpoint), Long-term Semantic memory (user preferences & domain facts stored in vector/KV stores), and Episodic/Procedural memory (past successful trajectories and learned failure-avoidance rules retrieved via few-shot similarity)."
+  },
+  {
+    "doc_id": "KB-36",
+    "title": "FastAPI Async Streaming with Server-Sent Events (SSE)",
+    "source": "local_kb",
+    "tags": ["fastapi", "sse", "streaming", "async"],
+    "content": "Server-Sent Events (SSE) over HTTP/1.1 or HTTP/2 provide unidirectional server-to-client token and agent-step streaming using text/event-stream media type. Compared to WebSockets, SSE works seamlessly through corporate proxies and CDNs, supports automatic browser reconnection via Last-Event-ID, and pairs naturally with FastAPI StreamingResponse and LangGraph astream_events()."
+  },
+  {
+    "doc_id": "KB-37",
+    "title": "OpenTelemetry Spans & GenAI Semantic Conventions",
+    "source": "local_kb",
+    "tags": ["opentelemetry", "otel", "tracing", "observability"],
+    "content": "OpenTelemetry GenAI semantic conventions standardize distributed trace attributes for LLM calls, including gen_ai.system, gen_ai.request.model, gen_ai.usage.input_tokens, and gen_ai.usage.output_tokens. Emitting OTel spans allows engineering teams to correlate LangGraph node latencies with downstream PostgreSQL, Redis, and MCP server traces in Jaeger or Grafana Tempo."
+  },
+  {
+    "doc_id": "KB-38",
+    "title": "Quantization Methods: GPTQ, AWQ & FP8 Inference",
+    "source": "local_kb",
+    "tags": ["quantization", "awq", "gptq", "fp8"],
+    "content": "Activation-aware Weight Quantization (AWQ) preserves the top 1% salient weight channels based on activation magnitudes before quantizing weights to INT4, outperforming naive round-to-nearest quantization on reasoning benchmarks. On NVIDIA H100 GPUs, native FP8 Tensor Cores deliver ~1.8x throughput gains with <0.5% accuracy drop without complex dequantization kernels."
+  },
+  {
+    "doc_id": "KB-39",
+    "title": "Internal Policy: Production Model Rollout & Shadow Evaluation",
+    "source": "local_kb",
+    "tags": ["rollout", "shadow", "canary", "policy"],
+    "content": "Under Acme ML Release Policy MRP-12, any prompt or model upgrade must pass three gates before 100% traffic cutover: (1) offline AgentOps CI gate with >=95% schema compliance and >=95% red-team security, (2) 48-hour dark shadow traffic comparison against the incumbent model, and (3) a 5% canary rollout monitored for p95 latency and cost regressions."
+  },
+  {
+    "doc_id": "KB-40",
+    "title": "SQLite WAL Mode & Concurrency for Local Agent Stores",
+    "source": "local_kb",
+    "tags": ["sqlite", "wal", "concurrency", "storage"],
+    "content": "Enabling Write-Ahead Logging (PRAGMA journal_mode=WAL) in SQLite allows concurrent readers to query cached LLM responses and LangGraph checkpoints without blocking a concurrent writer. Combined with busy_timeout=30000, SQLite WAL reliably handles multi-threaded local evaluation harnesses and single-node edge agent deployments."
   }
 ]

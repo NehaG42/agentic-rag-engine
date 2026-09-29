@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from agentic_rag_engine.cache import SQLiteRAGCache
@@ -131,12 +132,13 @@ def run_ablation_benchmark(
     all_results: list[QuestionEvalResult] = []
     summaries: list[ModeSummary] = []
 
+    max_workers = 1 if execution_mode == "mock" else 5
+
     for mode in modes:
-        mode_results: list[QuestionEvalResult] = []
-        for q in questions:
-            if mode == "naive":
+        def _eval_one(q: EvalQuestion, _mode: str = mode) -> QuestionEvalResult:
+            if _mode == "naive":
                 res = run_naive_rag(q.question, retriever=retriever, router=router)
-            elif mode == "hybrid":
+            elif _mode == "hybrid":
                 res = run_hybrid_rag(q.question, retriever=retriever, router=router)
             else:
                 res = run_corrective_agentic_rag(
@@ -147,9 +149,15 @@ def run_ablation_benchmark(
                     max_rewrites=1,
                     offline_external=(execution_mode == "mock"),
                 )
-            scored = score_question(q, res)
-            mode_results.append(scored)
-            all_results.append(scored)
+            return score_question(q, res)
+
+        if max_workers > 1:
+            with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                mode_results = list(pool.map(_eval_one, questions))
+        else:
+            mode_results = [_eval_one(q) for q in questions]
+
+        all_results.extend(mode_results)
         summaries.append(summarize_mode(mode, mode_results))
 
     return AblationReport(

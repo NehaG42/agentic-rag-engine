@@ -23,7 +23,29 @@ OFFLINE_ARXIV_FIXTURES: list[DocumentChunk] = [
             "(a dense vector index of Wikipedia accessed via a pre-trained neural retriever) "
             "to generate more factual, specific, and verifiable answers on knowledge-intensive NLP tasks."
         ),
-    )
+    ),
+    DocumentChunk(
+        doc_id="ARXIV-2210.03629",
+        title="ReAct: Synergizing Reasoning and Acting in Language Models",
+        source="arxiv",
+        score=0.95,
+        tags=["react", "yao", "reasoning"],
+        content=(
+            "Shunyu Yao et al. (2022) propose ReAct, interleaving verbal reasoning traces with task-specific "
+            "actions so language models can dynamically query external tools/APIs and reduce hallucinations."
+        ),
+    ),
+    DocumentChunk(
+        doc_id="ARXIV-2106.09685",
+        title="LoRA: Low-Rank Adaptation of Large Language Models",
+        source="arxiv",
+        score=0.94,
+        tags=["lora", "hu", "rank"],
+        content=(
+            "Edward Hu et al. (2021) introduce LoRA, freezing pre-trained Transformer weights and injecting "
+            "trainable low-rank decomposition matrices to cut trainable parameters and GPU memory sharply."
+        ),
+    ),
 ]
 
 OFFLINE_WIKI_FIXTURES: list[DocumentChunk] = [
@@ -38,8 +60,34 @@ OFFLINE_WIKI_FIXTURES: list[DocumentChunk] = [
             "in the paper 'Attention Is All You Need'. It relies entirely on the parallel self-attention "
             "mechanism rather than recurrence or convolutions, enabling scalable training of modern LLMs."
         ),
-    )
+    ),
+    DocumentChunk(
+        doc_id="WIKI-CAP",
+        title="CAP theorem",
+        source="wikipedia",
+        score=0.94,
+        tags=["cap", "consistency", "availability"],
+        content=(
+            "The CAP theorem in distributed computing states that a distributed data store can simultaneously "
+            "provide at most two of three guarantees: Consistency, Availability, and Partition tolerance."
+        ),
+    ),
 ]
+
+
+def _clean_external_query(query: str) -> str:
+    """Strip conversational boilerplate so arXiv/Wikipedia APIs receive focused keywords."""
+    import re
+
+    q = re.sub(
+        r"\b(search\s+arxiv\s+for|using\s+wikipedia|and\s+summarize\s+.*|and\s+state\s+.*|what\s+is\s+the|which\s+three\s+properties.*)\b",
+        " ",
+        query,
+        flags=re.IGNORECASE,
+    )
+    q = re.sub(r"[^a-zA-Z0-9\s\-]", " ", q)
+    words = [w for w in q.split() if len(w) > 2]
+    return " ".join(words[:7]) or query
 
 
 def search_arxiv(
@@ -52,17 +100,22 @@ def search_arxiv(
     """Query arXiv Atom API with SQLite caching (or deterministic offline fixture)."""
     if offline:
         q_low = query.lower()
+        if "react" in q_low or "yao" in q_low:
+            return [OFFLINE_ARXIV_FIXTURES[1]], True
+        if "lora" in q_low or "edward hu" in q_low:
+            return [OFFLINE_ARXIV_FIXTURES[2]], True
         if any(k in q_low for k in ("rag", "retrieval", "lewis")):
-            return OFFLINE_ARXIV_FIXTURES[:top_k], True
+            return [OFFLINE_ARXIV_FIXTURES[0]], True
         return [], True
 
-    cache_key = SQLiteRAGCache.hash_payload({"source": "arxiv", "query": query.strip().lower(), "k": top_k})
+    cleaned_q = _clean_external_query(query)
+    cache_key = SQLiteRAGCache.hash_payload({"source": "arxiv", "query": cleaned_q.lower(), "k": top_k})
     if cache is not None:
         cached = cache.get_search(cache_key)
         if cached is not None:
             return [DocumentChunk.model_validate(d) for d in cached], True
 
-    encoded = urllib.parse.quote(query)
+    encoded = urllib.parse.quote(cleaned_q)
     url = f"https://export.arxiv.org/api/query?search_query=all:{encoded}&start=0&max_results={top_k}"
     docs: list[DocumentChunk] = []
     try:
@@ -108,11 +161,14 @@ def search_wikipedia(
     """Query Wikipedia REST/Action API with SQLite caching (or deterministic offline fixture)."""
     if offline:
         q_low = query.lower()
+        if "cap theorem" in q_low or "partition" in q_low:
+            return [OFFLINE_WIKI_FIXTURES[1]], True
         if any(k in q_low for k in ("transformer", "attention", "2017")):
-            return OFFLINE_WIKI_FIXTURES[:top_k], True
+            return [OFFLINE_WIKI_FIXTURES[0]], True
         return [], True
 
-    cache_key = SQLiteRAGCache.hash_payload({"source": "wikipedia", "query": query.strip().lower(), "k": top_k})
+    cleaned_q = _clean_external_query(query)
+    cache_key = SQLiteRAGCache.hash_payload({"source": "wikipedia", "query": cleaned_q.lower(), "k": top_k})
     if cache is not None:
         cached = cache.get_search(cache_key)
         if cached is not None:
@@ -124,7 +180,7 @@ def search_wikipedia(
         params = {
             "action": "query",
             "list": "search",
-            "srsearch": query,
+            "srsearch": cleaned_q,
             "srlimit": top_k,
             "format": "json",
             "utf8": 1,
