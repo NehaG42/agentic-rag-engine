@@ -193,7 +193,7 @@ UI_HTML = """<!DOCTYPE html>
     <section id="secAblation">
       <div id="kpiGrid" class="kpi-grid"></div>
 
-      <div class="section-title">3-Way Ablation Comparison (10-Question Eval Suite)</div>
+      <div class="section-title">3-Way Ablation Comparison (50-Question CRAG / RGB / RAGTruth / HotpotQA Suite)</div>
       <table>
         <thead>
           <tr>
@@ -213,12 +213,14 @@ UI_HTML = """<!DOCTYPE html>
           <option value="naive">naive (Vector Baseline)</option>
         </select>
         <select id="fCat" onchange="renderRows()">
-          <option value="">All Categories</option>
-          <option value="local_technical">local_technical</option>
-          <option value="local_multi_hop">local_multi_hop</option>
-          <option value="external_arxiv">external_arxiv</option>
-          <option value="external_wiki">external_wiki</option>
-          <option value="abstention_trap">abstention_trap</option>
+          <option value="">All Categories (50)</option>
+          <option value="single_hop_technical">single_hop_technical (10)</option>
+          <option value="multi_hop_hotpot">multi_hop_hotpot (10)</option>
+          <option value="comparison_crag">comparison_crag (6)</option>
+          <option value="noise_and_counterfactual_rgb">noise_and_counterfactual_rgb (6)</option>
+          <option value="false_premise_crag">false_premise_crag (5)</option>
+          <option value="external_multisource">external_multisource (5)</option>
+          <option value="negative_rejection_rgb">negative_rejection_rgb (8)</option>
         </select>
       </div>
       <div class="two-col">

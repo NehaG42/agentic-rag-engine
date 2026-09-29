@@ -167,13 +167,23 @@ def run_corrective_agentic_rag(
     """Full LangGraph StateGraph Corrective Multi-Source Agentic RAG with Cost-Aware Model Routing."""
 
     def route_query_node(state: RAGGraphState) -> dict[str, Any]:
+        q_low = state["current_query"].lower()
+        # Deterministic explicit-source guard + fast LLM router
+        if "arxiv" in q_low:
+            route = "arxiv"
+            trace = NodeTrace(node="route_query", model="local-rule", latency_ms=0.1, cache_hit=True, detail="route=arxiv (explicit)")
+            return {"route": route, "traces": [*state["traces"], trace]}
+        if "wikipedia" in q_low:
+            route = "wikipedia"
+            trace = NodeTrace(node="route_query", model="local-rule", latency_ms=0.1, cache_hit=True, detail="route=wikipedia (explicit)")
+            return {"route": route, "traces": [*state["traces"], trace]}
+
         out = router.invoke_text(
             tier="fast",
             system_prompt=(
-                "You are a RAG query router. Choose the single best retrieval source for the user's question:\n"
-                "- 'arxiv': if the user explicitly asks for arXiv, research papers, or specific academic authors\n"
-                "- 'wikipedia': if the user explicitly asks for Wikipedia or broad encyclopedic history\n"
-                "- 'local_kb': for all AI engineering, LangGraph, MCP, RAG, DPO/RLHF, vLLM, AgentOps, or internal questions\n"
+                "You are a RAG query router. Default to 'local_kb' for all technical, AI/ML, distributed systems, "
+                "databases, security, and internal company questions. Only choose 'arxiv' or 'wikipedia' if the user "
+                "explicitly requests an external academic paper or Wikipedia article.\n"
                 'Respond ONLY with JSON: {"route": "local_kb"|"arxiv"|"wikipedia", "reason": "..."}'
             ),
             user_prompt=f"Question: {state['current_query']}",
@@ -205,7 +215,7 @@ def run_corrective_agentic_rag(
         elif route == "wikipedia":
             docs, cache_hit = search_wikipedia(q, cache=cache, top_k=2, offline=offline_external)
         else:
-            docs = retriever.search_hybrid_rrf(q, top_k=3)
+            docs = retriever.search_hybrid_rrf(q, top_k=4)
             cache_hit = True
         elapsed = round((time.perf_counter() - t0) * 1000, 2)
         trace = NodeTrace(
@@ -270,6 +280,11 @@ def run_corrective_agentic_rag(
         )
         parsed = parse_json_block(out["text"])
         new_q = str(parsed.get("rewritten_query") or state["original_query"]).strip()
+        # Fallback to local_kb if an external source returned no relevant chunks and wasn't explicitly demanded
+        next_route = state["route"]
+        q_low = state["original_query"].lower()
+        if next_route != "local_kb" and next_route not in q_low:
+            next_route = "local_kb"
         trace = NodeTrace(
             node="rewrite_query",
             model=out["model"],
@@ -278,10 +293,11 @@ def run_corrective_agentic_rag(
             output_tokens=out["output_tokens"],
             estimated_cost_usd=out["cost_usd"],
             cache_hit=out["cache_hit"],
-            detail=f"rewritten='{new_q[:60]}'",
+            detail=f"rewritten='{new_q[:55]}' (route={next_route})",
         )
         return {
             "current_query": new_q,
+            "route": next_route,
             "rewrites": state["rewrites"] + 1,
             "rewritten_queries": [*state["rewritten_queries"], new_q],
             "traces": [*state["traces"], trace],
@@ -345,7 +361,9 @@ def run_corrective_agentic_rag(
         out = router.invoke_text(
             tier="fast",
             system_prompt=(
-                "Verify whether every factual claim in the draft answer is supported by the verified context. "
+                "Verify whether the draft answer is factually grounded in the verified context. "
+                "Accurate paraphrasing, concise summaries, and correcting false premises using the context ARE grounded. "
+                "Return grounded=false ONLY if the answer fabricates unsupported numbers, invents entities, or contradicts the context.\n"
                 'Respond ONLY with JSON: {"grounded": true|false, "reason": "short explanation"}'
             ),
             user_prompt=f"Verified Context:\n{ctx}\n\nDraft Answer:\n{state['answer']}",
