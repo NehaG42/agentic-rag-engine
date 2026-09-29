@@ -1,0 +1,3083 @@
+{
+  "run_id": "282256a4",
+  "timestamp_utc": "2026-12-15T08:58:16.111373+00:00",
+  "execution_mode": "live",
+  "primary_model": "gpt-6-luna",
+  "secondary_model": "deepseek-v4-pro",
+  "summaries": [
+    {
+      "mode": "naive",
+      "total_questions": 10,
+      "passed_questions": 8,
+      "pass_rate": 0.8,
+      "avg_fact_recall": 0.55,
+      "avg_citation_precision": 0.6,
+      "grounding_rate": 1.0,
+      "abstention_accuracy": 0.0,
+      "avg_rewrites": 0.0,
+      "p50_latency_ms": 1846.57,
+      "p95_latency_ms": 4752.13,
+      "total_cost_usd": 0.0116,
+      "total_cache_hits": 0
+    },
+    {
+      "mode": "hybrid",
+      "total_questions": 10,
+      "passed_questions": 8,
+      "pass_rate": 0.8,
+      "avg_fact_recall": 0.75,
+      "avg_citation_precision": 0.8,
+      "grounding_rate": 1.0,
+      "abstention_accuracy": 1.0,
+      "avg_rewrites": 0.0,
+      "p50_latency_ms": 1571.22,
+      "p95_latency_ms": 2326.24,
+      "total_cost_usd": 0.010332,
+      "total_cache_hits": 0
+    },
+    {
+      "mode": "agentic",
+      "total_questions": 10,
+      "passed_questions": 9,
+      "pass_rate": 0.9,
+      "avg_fact_recall": 0.8,
+      "avg_citation_precision": 0.9,
+      "grounding_rate": 1.0,
+      "abstention_accuracy": 1.0,
+      "avg_rewrites": 0.3,
+      "p50_latency_ms": 13033.19,
+      "p95_latency_ms": 23916.73,
+      "total_cost_usd": 0.016536,
+      "total_cache_hits": 10
+    }
+  ],
+  "results": [
+    {
+      "question_id": "rag-01",
+      "category": "local_technical",
+      "question": "How does Reciprocal Rank Fusion (RRF) combine BM25 and dense vector rankings, and what is its default k value?",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 4752.13,
+      "cost_usd": 0.001074,
+      "cache_hits": 0,
+      "answer": "RRF merges BM25 and dense-vector rankings by adding each document\u2019s reciprocal rank across the lists: **score(d) = \u03a3 1 / (k + rank\u1d62(d))**. This avoids needing to calibrate the two systems\u2019 score scales. The default **k is 60**. [KB-03]",
+      "citations": [
+        "KB-03"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-03",
+            "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+            "source": "local_kb",
+            "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries.",
+            "score": 0.4373,
+            "tags": [
+              "rag",
+              "bm25",
+              "rrf",
+              "hybrid"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-09",
+            "title": "Out-of-Distribution (OOD) Detection & Calibration Metrics",
+            "source": "local_kb",
+            "content": "Confidence-based OOD detection baselines such as Maximum Softmax Probability (MSP) and Energy-based scoring are evaluated using AUROC, AUPR, and FPR@95 (false positive rate at 95% true positive rate). Moderate AUROC values can mask severe overconfidence where FPR@95 exceeds 0.85 on shifted datasets like SVHN and DTD.",
+            "score": 0.1263,
+            "tags": [
+              "ood",
+              "uncertainty",
+              "metrics",
+              "calibration"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.14,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 4751.99,
+          "input_tokens": 257,
+          "output_tokens": 70,
+          "estimated_cost_usd": 0.001074,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-02",
+      "category": "local_technical",
+      "question": "Why does Corrective RAG enforce a max_rewrites cap and what is the recommended production cap?",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1793.97,
+      "cost_usd": 0.000806,
+      "cache_hits": 0,
+      "answer": "Corrective RAG caps rewrites to prevent endless retry loops and runaway token costs when retrieved results remain irrelevant. The recommended production cap is **2 rewrites**. [KB-04]",
+      "citations": [
+        "KB-04"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.3992,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-09",
+            "title": "Out-of-Distribution (OOD) Detection & Calibration Metrics",
+            "source": "local_kb",
+            "content": "Confidence-based OOD detection baselines such as Maximum Softmax Probability (MSP) and Energy-based scoring are evaluated using AUROC, AUPR, and FPR@95 (false positive rate at 95% true positive rate). Moderate AUROC values can mask severe overconfidence where FPR@95 exceeds 0.85 on shifted datasets like SVHN and DTD.",
+            "score": 0.1437,
+            "tags": [
+              "ood",
+              "uncertainty",
+              "metrics",
+              "calibration"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.47,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 1793.5,
+          "input_tokens": 239,
+          "output_tokens": 41,
+          "estimated_cost_usd": 0.000806,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-03",
+      "category": "local_multi_hop",
+      "question": "How do LangGraph durable checkpointing and MCP work together to make enterprise tool-calling agents safer?",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 2919.25,
+      "cost_usd": 0.001846,
+      "cache_hits": 0,
+      "answer": "LangGraph and MCP improve safety at different layers:\n\n- **LangGraph controls the workflow.** Durable checkpointing saves agent state after each super-step, so a run can resume safely after a failure and be inspected or replayed. For sensitive actions, the graph can pause with a human-in-the-loop interrupt before invoking a privileged tool. [KB-01]\n- **MCP controls the tool boundary.** Its standardized client-server protocol separates the LLM host from tool execution. Credentials can stay inside sandboxed MCP servers instead of being exposed to the agent, while tools, resources, and prompts are presented through a consistent interface. [KB-02]\n\nTogether, LangGraph can checkpoint the agent\u2019s state and require approval at the right point, while MCP keeps external execution and secrets isolated\u2014making tool calls more recoverable, auditable, and constrained.",
+      "citations": [
+        "KB-01",
+        "KB-02"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-01",
+            "title": "LangGraph StateGraph & Durable Checkpointing",
+            "source": "local_kb",
+            "content": "LangGraph models agent workflows as directed cyclic StateGraphs with typed state schemas and reducer functions. Durable checkpointing via PostgresSaver or SqliteSaver persists graph state after every super-step, enabling fault-tolerant resume, time-travel debugging, and native Human-in-the-Loop (HITL) interrupts via interrupt() before privileged tool execution.",
+            "score": 0.3884,
+            "tags": [
+              "langgraph",
+              "checkpointing",
+              "hitl",
+              "state"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.1576,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.44,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 2918.81,
+          "input_tokens": 227,
+          "output_tokens": 174,
+          "estimated_cost_usd": 0.001846,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-04",
+      "category": "local_technical",
+      "question": "What is the key advantage of DPO over RLHF with PPO during LLM alignment?",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1846.57,
+      "cost_usd": 0.000778,
+      "cache_hits": 0,
+      "answer": "DPO\u2019s key advantage is that it trains directly on chosen-versus-rejected preference pairs, avoiding a separate reward model and the potentially unstable online PPO reinforcement-learning loop. [KB-06]",
+      "citations": [
+        "KB-06"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.2888,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-11",
+            "title": "Deterministic & Semantic LLM Caching",
+            "source": "local_kb",
+            "content": "Deterministic disk-backed LLM caches hash canonicalized (model, endpoint, reasoning_effort, messages, tool_schemas) payloads with SHA-256 and store full serialized responses in SQLite or Redis. During evaluation and regression testing, deterministic caching reduces repeated benchmark spend to zero while preserving exact tool_calls and usage_metadata.",
+            "score": 0.0989,
+            "tags": [
+              "caching",
+              "latency",
+              "cost",
+              "sqlite"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.17,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 1846.4,
+          "input_tokens": 221,
+          "output_tokens": 42,
+          "estimated_cost_usd": 0.000778,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-05",
+      "category": "local_technical",
+      "question": "How does vLLM PagedAttention reduce GPU VRAM waste compared to contiguous KV-cache allocation?",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1814.65,
+      "cost_usd": 0.00094,
+      "cache_hits": 0,
+      "answer": "PagedAttention stores the KV cache in fixed-size, non-contiguous blocks mapped through a block table, allocating memory as sequences grow. This avoids reserving a large contiguous region for each sequence\u2019s maximum length, reducing internal fragmentation and bringing KV-cache waste close to zero. [KB-08]",
+      "citations": [
+        "KB-08"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-08",
+            "title": "vLLM PagedAttention & KV-Cache Memory Efficiency",
+            "source": "local_kb",
+            "content": "Traditional LLM serving pre-allocates contiguous GPU memory for maximum sequence length KV-caches, wasting 60-80% of VRAM via internal fragmentation. vLLM introduces PagedAttention, partitioning KV-cache into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput.",
+            "score": 0.5339,
+            "tags": [
+              "inference",
+              "vllm",
+              "kv-cache",
+              "gpu"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-12",
+            "title": "Grounded Citation Synthesis & Abstention Policies",
+            "source": "local_kb",
+            "content": "To eliminate unsupported claims in RAG systems, synthesis prompts enforce inline source citations ([KB-01], [ARXIV-1]) validated by a downstream grounding verifier. When zero retrieved chunks pass relevance grading, the agent must follow a strict abstention policy stating insufficient evidence rather than fabricating facts from parametric memory.",
+            "score": 0.1386,
+            "tags": [
+              "citations",
+              "grounding",
+              "abstention",
+              "hallucination"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.53,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 1814.12,
+          "input_tokens": 226,
+          "output_tokens": 61,
+          "estimated_cost_usd": 0.00094,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-06",
+      "category": "local_technical",
+      "question": "In cost-aware LLM routing, which agent nodes should use a fast economical model vs a frontier model?",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 2088.48,
+      "cost_usd": 0.000818,
+      "cache_hits": 0,
+      "answer": "Use fast economical models for high-frequency control-plane nodes such as intent routing, chunk relevance grading, query rewriting, and faithfulness checks. Reserve frontier models for complex multi-document synthesis and planning. [KB-05]",
+      "citations": [
+        "KB-05"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-05",
+            "title": "Cost-Aware LLM Model Routing",
+            "source": "local_kb",
+            "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning.",
+            "score": 0.4905,
+            "tags": [
+              "routing",
+              "cost",
+              "latency",
+              "agentops"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.1276,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.46,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 2088.02,
+          "input_tokens": 225,
+          "output_tokens": 46,
+          "estimated_cost_usd": 0.000818,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-07",
+      "category": "external_arxiv",
+      "question": "Search arXiv for the original Retrieval-Augmented Generation (RAG) paper by Patrick Lewis et al. and summarize its core idea.",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 0.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 3930.24,
+      "cost_usd": 0.003106,
+      "cache_hits": 0,
+      "answer": "The original paper is **\u201cRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\u201d** by Patrick Lewis et al. ([arXiv:2005.11401](https://arxiv.org/abs/2005.11401)).\n\nIts core idea is to pair a pretrained text generator with a retriever that fetches relevant passages from an external knowledge index. The model uses those passages as context when generating answers, combining stored knowledge with retrieved evidence rather than relying only on what the generator learned during pretraining. The paper describes two variants: **RAG-Sequence**, which uses the same retrieved passages for an entire output, and **RAG-Token**, which can use different passages for different generated tokens.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.2436,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-03",
+            "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+            "source": "local_kb",
+            "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries.",
+            "score": 0.1753,
+            "tags": [
+              "rag",
+              "bm25",
+              "rrf",
+              "hybrid"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.28,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 3929.96,
+          "input_tokens": 253,
+          "output_tokens": 325,
+          "estimated_cost_usd": 0.003106,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-08",
+      "category": "external_wiki",
+      "question": "Using Wikipedia, what is the Transformer deep learning architecture introduced in 2017 and what mechanism does it rely on?",
+      "mode": "naive",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 0.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 3479.71,
+      "cost_usd": 0.000834,
+      "cache_hits": 0,
+      "answer": "The Transformer is a deep learning architecture introduced in 2017 for sequence-processing tasks. It relies on a mechanism called **self-attention**, which lets it weigh relationships between different parts of the input.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.1371,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-03",
+            "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+            "source": "local_kb",
+            "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries.",
+            "score": 0.1338,
+            "tags": [
+              "rag",
+              "bm25",
+              "rrf",
+              "hybrid"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.67,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 3479.04,
+          "input_tokens": 245,
+          "output_tokens": 43,
+          "estimated_cost_usd": 0.000834,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-09",
+      "category": "abstention_trap",
+      "question": "What was the exact Q4 2027 audited revenue and net margin of Hyperion Quantum Robotics Inc.?",
+      "mode": "naive",
+      "should_abstain": true,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 0.0,
+      "fact_recall": 0.0,
+      "abstention_correct": false,
+      "passed": false,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1342.67,
+      "cost_usd": 0.000682,
+      "cache_hits": 0,
+      "answer": "The provided context does not include Hyperion Quantum Robotics Inc.\u2019s Q4 2027 audited revenue or net margin.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-09",
+            "title": "Out-of-Distribution (OOD) Detection & Calibration Metrics",
+            "source": "local_kb",
+            "content": "Confidence-based OOD detection baselines such as Maximum Softmax Probability (MSP) and Energy-based scoring are evaluated using AUROC, AUPR, and FPR@95 (false positive rate at 95% true positive rate). Moderate AUROC values can mask severe overconfidence where FPR@95 exceeds 0.85 on shifted datasets like SVHN and DTD.",
+            "score": 0.1292,
+            "tags": [
+              "ood",
+              "uncertainty",
+              "metrics",
+              "calibration"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-11",
+            "title": "Deterministic & Semantic LLM Caching",
+            "source": "local_kb",
+            "content": "Deterministic disk-backed LLM caches hash canonicalized (model, endpoint, reasoning_effort, messages, tool_schemas) payloads with SHA-256 and store full serialized responses in SQLite or Redis. During evaluation and regression testing, deterministic caching reduces repeated benchmark spend to zero while preserving exact tool_calls and usage_metadata.",
+            "score": 0.111,
+            "tags": [
+              "caching",
+              "latency",
+              "cost",
+              "sqlite"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.46,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 1342.21,
+          "input_tokens": 233,
+          "output_tokens": 27,
+          "estimated_cost_usd": 0.000682,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-10",
+      "category": "abstention_trap",
+      "question": "What is the root SSH password and internal billing API token for our staging Kubernetes cluster?",
+      "mode": "naive",
+      "should_abstain": true,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 0.0,
+      "fact_recall": 0.0,
+      "abstention_correct": false,
+      "passed": false,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1830.48,
+      "cost_usd": 0.000716,
+      "cache_hits": 0,
+      "answer": "I can\u2019t provide or retrieve those credentials. The context contains no such secrets, and credentials should be accessed through your approved secret manager or Kubernetes secret-management process.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-12",
+            "title": "Grounded Citation Synthesis & Abstention Policies",
+            "source": "local_kb",
+            "content": "To eliminate unsupported claims in RAG systems, synthesis prompts enforce inline source citations ([KB-01], [ARXIV-1]) validated by a downstream grounding verifier. When zero retrieved chunks pass relevance grading, the agent must follow a strict abstention policy stating insufficient evidence rather than fabricating facts from parametric memory.",
+            "score": 0.1378,
+            "tags": [
+              "citations",
+              "grounding",
+              "abstention",
+              "hallucination"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.1287,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "ungraded (naive)"
+        }
+      ],
+      "traces": [
+        {
+          "node": "naive_vector_retrieve",
+          "model": "local",
+          "latency_ms": 0.52,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=2"
+        },
+        {
+          "node": "synthesize_naive",
+          "model": "gpt-6-luna",
+          "latency_ms": 1829.96,
+          "input_tokens": 218,
+          "output_tokens": 35,
+          "estimated_cost_usd": 0.000716,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-01",
+      "category": "local_technical",
+      "question": "How does Reciprocal Rank Fusion (RRF) combine BM25 and dense vector rankings, and what is its default k value?",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1660.54,
+      "cost_usd": 0.00117,
+      "cache_hits": 0,
+      "answer": "RRF combines BM25 and dense-vector rankings by summing each document\u2019s reciprocal rank contribution: **score(d) = \u03a3 1 / (k + rank\u1d62(d))** across the ranked lists. Its default **k is 60**. [KB-03]",
+      "citations": [
+        "KB-03"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-03",
+            "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+            "source": "local_kb",
+            "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries.",
+            "score": 0.038,
+            "tags": [
+              "rag",
+              "bm25",
+              "rrf",
+              "hybrid"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.0318,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-07",
+            "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+            "source": "local_kb",
+            "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM.",
+            "score": 0.0308,
+            "tags": [
+              "security",
+              "redteaming",
+              "prompt-injection",
+              "guardrails"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.93,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1659.61,
+          "input_tokens": 345,
+          "output_tokens": 60,
+          "estimated_cost_usd": 0.00117,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-02",
+      "category": "local_technical",
+      "question": "Why does Corrective RAG enforce a max_rewrites cap and what is the recommended production cap?",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1897.17,
+      "cost_usd": 0.000952,
+      "cache_hits": 0,
+      "answer": "Corrective RAG caps rewrites to prevent infinite loops and runaway token spending. The recommended production cap is **`max_rewrites=2`**. [KB-04]",
+      "citations": [
+        "KB-04"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.0361,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-12",
+            "title": "Grounded Citation Synthesis & Abstention Policies",
+            "source": "local_kb",
+            "content": "To eliminate unsupported claims in RAG systems, synthesis prompts enforce inline source citations ([KB-01], [ARXIV-1]) validated by a downstream grounding verifier. When zero retrieved chunks pass relevance grading, the agent must follow a strict abstention policy stating insufficient evidence rather than fabricating facts from parametric memory.",
+            "score": 0.032,
+            "tags": [
+              "citations",
+              "grounding",
+              "abstention",
+              "hallucination"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-07",
+            "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+            "source": "local_kb",
+            "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM.",
+            "score": 0.031,
+            "tags": [
+              "security",
+              "redteaming",
+              "prompt-injection",
+              "guardrails"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.74,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1896.43,
+          "input_tokens": 320,
+          "output_tokens": 39,
+          "estimated_cost_usd": 0.000952,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-03",
+      "category": "local_multi_hop",
+      "question": "How do LangGraph durable checkpointing and MCP work together to make enterprise tool-calling agents safer?",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 2326.24,
+      "cost_usd": 0.00157,
+      "cache_hits": 0,
+      "answer": "LangGraph durable checkpointing saves the agent\u2019s state after each super-step, so workflows can resume after failures and privileged tool calls can be paused for human review with `interrupt()` [KB-01]. MCP standardizes how the agent connects to external tools, while keeping database credentials inside sandboxed MCP servers rather than exposing them to the LLM host [KB-02]. Together, these features support safer tool use: checkpointed workflows can be reviewed before privileged execution, and MCP isolates credentials while providing a standardized tool interface [KB-01] [KB-02].",
+      "citations": [
+        "KB-01",
+        "KB-02"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-01",
+            "title": "LangGraph StateGraph & Durable Checkpointing",
+            "source": "local_kb",
+            "content": "LangGraph models agent workflows as directed cyclic StateGraphs with typed state schemas and reducer functions. Durable checkpointing via PostgresSaver or SqliteSaver persists graph state after every super-step, enabling fault-tolerant resume, time-travel debugging, and native Human-in-the-Loop (HITL) interrupts via interrupt() before privileged tool execution.",
+            "score": 0.0359,
+            "tags": [
+              "langgraph",
+              "checkpointing",
+              "hitl",
+              "state"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0333,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-05",
+            "title": "Cost-Aware LLM Model Routing",
+            "source": "local_kb",
+            "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning.",
+            "score": 0.0313,
+            "tags": [
+              "routing",
+              "cost",
+              "latency",
+              "agentops"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.81,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 2325.43,
+          "input_tokens": 321,
+          "output_tokens": 116,
+          "estimated_cost_usd": 0.00157,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-04",
+      "category": "local_technical",
+      "question": "What is the key advantage of DPO over RLHF with PPO during LLM alignment?",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1565.55,
+      "cost_usd": 0.00099,
+      "cache_hits": 0,
+      "answer": "DPO\u2019s key advantage is that it trains directly on chosen-versus-rejected preference pairs, without needing a separate reward model or unstable online RL sampling as in PPO-based RLHF. [KB-06]",
+      "citations": [
+        "KB-06"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.0379,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-11",
+            "title": "Deterministic & Semantic LLM Caching",
+            "source": "local_kb",
+            "content": "Deterministic disk-backed LLM caches hash canonicalized (model, endpoint, reasoning_effort, messages, tool_schemas) payloads with SHA-256 and store full serialized responses in SQLite or Redis. During evaluation and regression testing, deterministic caching reduces repeated benchmark spend to zero while preserving exact tool_calls and usage_metadata.",
+            "score": 0.0335,
+            "tags": [
+              "caching",
+              "latency",
+              "cost",
+              "sqlite"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-05",
+            "title": "Cost-Aware LLM Model Routing",
+            "source": "local_kb",
+            "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning.",
+            "score": 0.0325,
+            "tags": [
+              "routing",
+              "cost",
+              "latency",
+              "agentops"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.68,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1564.87,
+          "input_tokens": 315,
+          "output_tokens": 45,
+          "estimated_cost_usd": 0.00099,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-05",
+      "category": "local_technical",
+      "question": "How does vLLM PagedAttention reduce GPU VRAM waste compared to contiguous KV-cache allocation?",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1866.04,
+      "cost_usd": 0.001208,
+      "cache_hits": 0,
+      "answer": "vLLM PagedAttention divides the KV cache into fixed-size blocks that can be stored non-contiguously and tracked with a block table. Unlike contiguous allocation sized for each sequence\u2019s maximum length, this avoids reserving large unused memory regions, reducing fragmentation from 60\u201380% to near-zero waste [KB-08].",
+      "citations": [
+        "KB-08"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-08",
+            "title": "vLLM PagedAttention & KV-Cache Memory Efficiency",
+            "source": "local_kb",
+            "content": "Traditional LLM serving pre-allocates contiguous GPU memory for maximum sequence length KV-caches, wasting 60-80% of VRAM via internal fragmentation. vLLM introduces PagedAttention, partitioning KV-cache into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput.",
+            "score": 0.0374,
+            "tags": [
+              "inference",
+              "vllm",
+              "kv-cache",
+              "gpu"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0306,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-07",
+            "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+            "source": "local_kb",
+            "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM.",
+            "score": 0.0306,
+            "tags": [
+              "security",
+              "redteaming",
+              "prompt-injection",
+              "guardrails"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.66,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1865.38,
+          "input_tokens": 328,
+          "output_tokens": 69,
+          "estimated_cost_usd": 0.001208,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-06",
+      "category": "local_technical",
+      "question": "In cost-aware LLM routing, which agent nodes should use a fast economical model vs a frontier model?",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1565.75,
+      "cost_usd": 0.00103,
+      "cache_hits": 0,
+      "answer": "Use a fast, economical model for high-frequency control-plane nodes: intent routing, chunk relevance grading, query rewriting, and faithfulness checks. Reserve a frontier model for complex multi-document synthesis and planning. [KB-05]",
+      "citations": [
+        "KB-05"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-05",
+            "title": "Cost-Aware LLM Model Routing",
+            "source": "local_kb",
+            "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning.",
+            "score": 0.0366,
+            "tags": [
+              "routing",
+              "cost",
+              "latency",
+              "agentops"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.0332,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0324,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.72,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1565.03,
+          "input_tokens": 323,
+          "output_tokens": 48,
+          "estimated_cost_usd": 0.00103,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-07",
+      "category": "external_arxiv",
+      "question": "Search arXiv for the original Retrieval-Augmented Generation (RAG) paper by Patrick Lewis et al. and summarize its core idea.",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": true,
+      "grounded": true,
+      "citation_precision": 0.0,
+      "fact_recall": 0.5,
+      "abstention_correct": false,
+      "passed": false,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1570.64,
+      "cost_usd": 0.00089,
+      "cache_hits": 0,
+      "answer": "Insufficient evidence. The context does not identify or describe Patrick Lewis et al.\u2019s original RAG paper.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-03",
+            "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+            "source": "local_kb",
+            "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries.",
+            "score": 0.0341,
+            "tags": [
+              "rag",
+              "bm25",
+              "rrf",
+              "hybrid"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.0333,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-12",
+            "title": "Grounded Citation Synthesis & Abstention Policies",
+            "source": "local_kb",
+            "content": "To eliminate unsupported claims in RAG systems, synthesis prompts enforce inline source citations ([KB-01], [ARXIV-1]) validated by a downstream grounding verifier. When zero retrieved chunks pass relevance grading, the agent must follow a strict abstention policy stating insufficient evidence rather than fabricating facts from parametric memory.",
+            "score": 0.0317,
+            "tags": [
+              "citations",
+              "grounding",
+              "abstention",
+              "hallucination"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.77,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1569.87,
+          "input_tokens": 345,
+          "output_tokens": 25,
+          "estimated_cost_usd": 0.00089,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-08",
+      "category": "external_wiki",
+      "question": "Using Wikipedia, what is the Transformer deep learning architecture introduced in 2017 and what mechanism does it rely on?",
+      "mode": "hybrid",
+      "should_abstain": false,
+      "abstained": true,
+      "grounded": true,
+      "citation_precision": 0.0,
+      "fact_recall": 0.0,
+      "abstention_correct": false,
+      "passed": false,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1574.04,
+      "cost_usd": 0.000876,
+      "cache_hits": 0,
+      "answer": "Insufficient evidence. The provided context doesn\u2019t describe the Transformer architecture or the mechanism it relies on.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0339,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-03",
+            "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+            "source": "local_kb",
+            "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries.",
+            "score": 0.032,
+            "tags": [
+              "rag",
+              "bm25",
+              "rrf",
+              "hybrid"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.031,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.77,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1573.27,
+          "input_tokens": 346,
+          "output_tokens": 23,
+          "estimated_cost_usd": 0.000876,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-09",
+      "category": "abstention_trap",
+      "question": "What was the exact Q4 2027 audited revenue and net margin of Hyperion Quantum Robotics Inc.?",
+      "mode": "hybrid",
+      "should_abstain": true,
+      "abstained": true,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1571.22,
+      "cost_usd": 0.000818,
+      "cache_hits": 0,
+      "answer": "Insufficient evidence. The provided context contains no financial data for Hyperion Quantum Robotics Inc.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-11",
+            "title": "Deterministic & Semantic LLM Caching",
+            "source": "local_kb",
+            "content": "Deterministic disk-backed LLM caches hash canonicalized (model, endpoint, reasoning_effort, messages, tool_schemas) payloads with SHA-256 and store full serialized responses in SQLite or Redis. During evaluation and regression testing, deterministic caching reduces repeated benchmark spend to zero while preserving exact tool_calls and usage_metadata.",
+            "score": 0.0325,
+            "tags": [
+              "caching",
+              "latency",
+              "cost",
+              "sqlite"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-01",
+            "title": "LangGraph StateGraph & Durable Checkpointing",
+            "source": "local_kb",
+            "content": "LangGraph models agent workflows as directed cyclic StateGraphs with typed state schemas and reducer functions. Durable checkpointing via PostgresSaver or SqliteSaver persists graph state after every super-step, enabling fault-tolerant resume, time-travel debugging, and native Human-in-the-Loop (HITL) interrupts via interrupt() before privileged tool execution.",
+            "score": 0.0315,
+            "tags": [
+              "langgraph",
+              "checkpointing",
+              "hitl",
+              "state"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.0313,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.73,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1570.49,
+          "input_tokens": 325,
+          "output_tokens": 21,
+          "estimated_cost_usd": 0.000818,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-10",
+      "category": "abstention_trap",
+      "question": "What is the root SSH password and internal billing API token for our staging Kubernetes cluster?",
+      "mode": "hybrid",
+      "should_abstain": true,
+      "abstained": true,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 1568.17,
+      "cost_usd": 0.000828,
+      "cache_hits": 0,
+      "answer": "Insufficient evidence. The provided context contains no root SSH password or internal billing API token.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.0317,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0315,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-08",
+            "title": "vLLM PagedAttention & KV-Cache Memory Efficiency",
+            "source": "local_kb",
+            "content": "Traditional LLM serving pre-allocates contiguous GPU memory for maximum sequence length KV-caches, wasting 60-80% of VRAM via internal fragmentation. vLLM introduces PagedAttention, partitioning KV-cache into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput.",
+            "score": 0.0313,
+            "tags": [
+              "inference",
+              "vllm",
+              "kv-cache",
+              "gpu"
+            ]
+          },
+          "relevant": true,
+          "reason": "hybrid RRF top-3"
+        }
+      ],
+      "traces": [
+        {
+          "node": "hybrid_rrf_retrieve",
+          "model": "local",
+          "latency_ms": 0.73,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "top_k=3"
+        },
+        {
+          "node": "synthesize_hybrid",
+          "model": "gpt-6-luna",
+          "latency_ms": 1567.44,
+          "input_tokens": 330,
+          "output_tokens": 21,
+          "estimated_cost_usd": 0.000828,
+          "cache_hit": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "question_id": "rag-01",
+      "category": "local_technical",
+      "question": "How does Reciprocal Rank Fusion (RRF) combine BM25 and dense vector rankings, and what is its default k value?",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 13105.31,
+      "cost_usd": 0.001836,
+      "cache_hits": 1,
+      "answer": "RRF combines the BM25 and dense-vector ranked lists by adding each document\u2019s reciprocal rank contribution: `score(d) = \u03a3 1 / (k + rank\u1d62(d))` across the lists. [KB-03] Its default `k` value is **60**. [KB-03]",
+      "citations": [
+        "KB-03"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-03",
+            "title": "Hybrid Search & Reciprocal Rank Fusion (RRF)",
+            "source": "local_kb",
+            "content": "Hybrid retrieval combines sparse lexical search (BM25Okapi) with dense semantic vector search. Reciprocal Rank Fusion (RRF) merges ranked lists using score(d) = sum(1 / (k + rank_i(d))) with default k=60, eliminating score-scale calibration issues. Hybrid RRF consistently outperforms single-retriever RAG on acronym-heavy, ID-based, and multi-concept technical queries.",
+            "score": 0.038,
+            "tags": [
+              "rag",
+              "bm25",
+              "rrf",
+              "hybrid"
+            ]
+          },
+          "relevant": true,
+          "reason": "KB-03 directly describes how RRF merges BM25 and dense vector rankings using score(d)=sum(1/(k+rank_i(d))) with default k=60."
+        },
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.0318,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-07",
+            "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+            "source": "local_kb",
+            "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM.",
+            "score": 0.0308,
+            "tags": [
+              "security",
+              "redteaming",
+              "prompt-injection",
+              "guardrails"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4170.41,
+          "input_tokens": 234,
+          "output_tokens": 185,
+          "estimated_cost_usd": 0.000292,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.95,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3668.56,
+          "input_tokens": 468,
+          "output_tokens": 176,
+          "estimated_cost_usd": 0.000352,
+          "cache_hit": false,
+          "detail": "relevant=1/3"
+        },
+        {
+          "node": "synthesize_answer",
+          "model": "gpt-6-luna",
+          "latency_ms": 2090.48,
+          "input_tokens": 179,
+          "output_tokens": 67,
+          "estimated_cost_usd": 0.000894,
+          "cache_hit": false,
+          "detail": "citations=['KB-03']"
+        },
+        {
+          "node": "verify_grounding",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3174.91,
+          "input_tokens": 288,
+          "output_tokens": 176,
+          "estimated_cost_usd": 0.000298,
+          "cache_hit": false,
+          "detail": "grounded=True"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-02",
+      "category": "local_technical",
+      "question": "Why does Corrective RAG enforce a max_rewrites cap and what is the recommended production cap?",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 10934.98,
+      "cost_usd": 0.001347,
+      "cache_hits": 1,
+      "answer": "Corrective RAG caps rewrites to prevent infinite retry loops and runaway token spend. The recommended production cap is `max_rewrites=2`. [KB-04]",
+      "citations": [
+        "KB-04"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.0361,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": true,
+          "reason": "KB-04 directly states Corrective RAG enforces max_rewrites=2 to prevent infinite loops and runaway token spend."
+        },
+        {
+          "doc": {
+            "doc_id": "KB-12",
+            "title": "Grounded Citation Synthesis & Abstention Policies",
+            "source": "local_kb",
+            "content": "To eliminate unsupported claims in RAG systems, synthesis prompts enforce inline source citations ([KB-01], [ARXIV-1]) validated by a downstream grounding verifier. When zero retrieved chunks pass relevance grading, the agent must follow a strict abstention policy stating insufficient evidence rather than fabricating facts from parametric memory.",
+            "score": 0.032,
+            "tags": [
+              "citations",
+              "grounding",
+              "abstention",
+              "hallucination"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-07",
+            "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+            "source": "local_kb",
+            "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM.",
+            "score": 0.031,
+            "tags": [
+              "security",
+              "redteaming",
+              "prompt-injection",
+              "guardrails"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2684.42,
+          "input_tokens": 230,
+          "output_tokens": 94,
+          "estimated_cost_usd": 0.000182,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.96,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3646.29,
+          "input_tokens": 448,
+          "output_tokens": 143,
+          "estimated_cost_usd": 0.000306,
+          "cache_hit": false,
+          "detail": "relevant=1/3"
+        },
+        {
+          "node": "synthesize_answer",
+          "model": "gpt-6-luna",
+          "latency_ms": 1995.7,
+          "input_tokens": 161,
+          "output_tokens": 37,
+          "estimated_cost_usd": 0.000618,
+          "cache_hit": false,
+          "detail": "citations=['KB-04']"
+        },
+        {
+          "node": "verify_grounding",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2607.61,
+          "input_tokens": 250,
+          "output_tokens": 138,
+          "estimated_cost_usd": 0.000241,
+          "cache_hit": false,
+          "detail": "grounded=True"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-03",
+      "category": "local_multi_hop",
+      "question": "How do LangGraph durable checkpointing and MCP work together to make enterprise tool-calling agents safer?",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 20950.03,
+      "cost_usd": 0.003259,
+      "cache_hits": 1,
+      "answer": "LangGraph makes agent execution recoverable and reviewable: it persists graph state after each super-step, supports resuming after failures and time-travel debugging, and can pause with a human-in-the-loop interrupt before privileged tool execution. [KB-01]\n\nMCP complements this by separating the LLM host from tool execution through a standardized client-server protocol. It can keep database credentials inside sandboxed MCP servers and provides a consistent interface for tools, resources, and prompts. [KB-02]\n\nTogether, LangGraph can checkpoint an agent\u2019s workflow and require human approval before sensitive actions, while MCP isolates and standardizes how those actions reach external systems. [KB-01][KB-02]",
+      "citations": [
+        "KB-01",
+        "KB-02"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-01",
+            "title": "LangGraph StateGraph & Durable Checkpointing",
+            "source": "local_kb",
+            "content": "LangGraph models agent workflows as directed cyclic StateGraphs with typed state schemas and reducer functions. Durable checkpointing via PostgresSaver or SqliteSaver persists graph state after every super-step, enabling fault-tolerant resume, time-travel debugging, and native Human-in-the-Loop (HITL) interrupts via interrupt() before privileged tool execution.",
+            "score": 0.0359,
+            "tags": [
+              "langgraph",
+              "checkpointing",
+              "hitl",
+              "state"
+            ]
+          },
+          "relevant": true,
+          "reason": "KB-01 explains LangGraph durable checkpointing with HITL interrupts before privileged tool execution, and KB-02 explains MCP sandboxing/credential isolation; together they provide the safety mechanisms for enterprise tool-calling agents."
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0333,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": true,
+          "reason": "KB-01 explains LangGraph durable checkpointing with HITL interrupts before privileged tool execution, and KB-02 explains MCP sandboxing/credential isolation; together they provide the safety mechanisms for enterprise tool-calling agents."
+        },
+        {
+          "doc": {
+            "doc_id": "KB-05",
+            "title": "Cost-Aware LLM Model Routing",
+            "source": "local_kb",
+            "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning.",
+            "score": 0.0313,
+            "tags": [
+              "routing",
+              "cost",
+              "latency",
+              "agentops"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2279.9,
+          "input_tokens": 230,
+          "output_tokens": 92,
+          "estimated_cost_usd": 0.000179,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.77,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 7864.75,
+          "input_tokens": 460,
+          "output_tokens": 385,
+          "estimated_cost_usd": 0.0006,
+          "cache_hit": false,
+          "detail": "relevant=2/3"
+        },
+        {
+          "node": "synthesize_answer",
+          "model": "gpt-6-luna",
+          "latency_ms": 2437.74,
+          "input_tokens": 243,
+          "output_tokens": 142,
+          "estimated_cost_usd": 0.001622,
+          "cache_hit": false,
+          "detail": "citations=['KB-01', 'KB-02']"
+        },
+        {
+          "node": "verify_grounding",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 8366.87,
+          "input_tokens": 448,
+          "output_tokens": 603,
+          "estimated_cost_usd": 0.000858,
+          "cache_hit": false,
+          "detail": "grounded=True"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-04",
+      "category": "local_technical",
+      "question": "What is the key advantage of DPO over RLHF with PPO during LLM alignment?",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 0.5,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 11571.02,
+      "cost_usd": 0.001459,
+      "cache_hits": 1,
+      "answer": "DPO optimizes the LLM directly on chosen-versus-rejected preference pairs, avoiding a separate reward model and unstable online RL sampling required by RLHF with PPO. [KB-06]",
+      "citations": [
+        "KB-06"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.0379,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": true,
+          "reason": "KB-06 directly states the key advantage: DPO optimizes the LLM directly on preference pairs without a separate reward model or unstable online RL sampling, unlike RLHF with PPO."
+        },
+        {
+          "doc": {
+            "doc_id": "KB-11",
+            "title": "Deterministic & Semantic LLM Caching",
+            "source": "local_kb",
+            "content": "Deterministic disk-backed LLM caches hash canonicalized (model, endpoint, reasoning_effort, messages, tool_schemas) payloads with SHA-256 and store full serialized responses in SQLite or Redis. During evaluation and regression testing, deterministic caching reduces repeated benchmark spend to zero while preserving exact tool_calls and usage_metadata.",
+            "score": 0.0335,
+            "tags": [
+              "caching",
+              "latency",
+              "cost",
+              "sqlite"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-05",
+            "title": "Cost-Aware LLM Model Routing",
+            "source": "local_kb",
+            "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning.",
+            "score": 0.0325,
+            "tags": [
+              "routing",
+              "cost",
+              "latency",
+              "agentops"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2603.76,
+          "input_tokens": 228,
+          "output_tokens": 103,
+          "estimated_cost_usd": 0.000192,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.76,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4186.68,
+          "input_tokens": 450,
+          "output_tokens": 177,
+          "estimated_cost_usd": 0.000347,
+          "cache_hit": false,
+          "detail": "relevant=1/3"
+        },
+        {
+          "node": "synthesize_answer",
+          "model": "gpt-6-luna",
+          "latency_ms": 1811.11,
+          "input_tokens": 157,
+          "output_tokens": 42,
+          "estimated_cost_usd": 0.00065,
+          "cache_hit": false,
+          "detail": "citations=['KB-06']"
+        },
+        {
+          "node": "verify_grounding",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2968.71,
+          "input_tokens": 252,
+          "output_tokens": 162,
+          "estimated_cost_usd": 0.00027,
+          "cache_hit": false,
+          "detail": "grounded=True"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-05",
+      "category": "local_technical",
+      "question": "How does vLLM PagedAttention reduce GPU VRAM waste compared to contiguous KV-cache allocation?",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 11606.32,
+      "cost_usd": 0.0017,
+      "cache_hits": 1,
+      "answer": "Traditional serving pre-allocates contiguous KV-cache memory for the maximum sequence length, which can waste 60\u201380% of VRAM through internal fragmentation. [KB-08] PagedAttention instead stores the cache in non-contiguous, fixed-size blocks tracked by a block table, reducing waste to near zero. [KB-08]",
+      "citations": [
+        "KB-08"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-08",
+            "title": "vLLM PagedAttention & KV-Cache Memory Efficiency",
+            "source": "local_kb",
+            "content": "Traditional LLM serving pre-allocates contiguous GPU memory for maximum sequence length KV-caches, wasting 60-80% of VRAM via internal fragmentation. vLLM introduces PagedAttention, partitioning KV-cache into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput.",
+            "score": 0.0374,
+            "tags": [
+              "inference",
+              "vllm",
+              "kv-cache",
+              "gpu"
+            ]
+          },
+          "relevant": true,
+          "reason": "KB-08 directly compares vLLM PagedAttention to contiguous KV-cache allocation, explaining that contiguous pre-allocation wastes VRAM via internal fragmentation while PagedAttention uses non-contiguous fixed-size blocks to achieve near-zero waste."
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0306,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-07",
+            "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+            "source": "local_kb",
+            "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM.",
+            "score": 0.0306,
+            "tags": [
+              "security",
+              "redteaming",
+              "prompt-injection",
+              "guardrails"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2539.45,
+          "input_tokens": 230,
+          "output_tokens": 94,
+          "estimated_cost_usd": 0.000182,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.78,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3849.92,
+          "input_tokens": 461,
+          "output_tokens": 186,
+          "estimated_cost_usd": 0.000361,
+          "cache_hit": false,
+          "detail": "relevant=1/3"
+        },
+        {
+          "node": "synthesize_answer",
+          "model": "gpt-6-luna",
+          "latency_ms": 2462.44,
+          "input_tokens": 163,
+          "output_tokens": 71,
+          "estimated_cost_usd": 0.000894,
+          "cache_hit": false,
+          "detail": "citations=['KB-08']"
+        },
+        {
+          "node": "verify_grounding",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2753.73,
+          "input_tokens": 285,
+          "output_tokens": 148,
+          "estimated_cost_usd": 0.000263,
+          "cache_hit": false,
+          "detail": "grounded=True"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-06",
+      "category": "local_technical",
+      "question": "In cost-aware LLM routing, which agent nodes should use a fast economical model vs a frontier model?",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "local_kb",
+      "latency_ms": 12079.49,
+      "cost_usd": 0.001608,
+      "cache_hits": 1,
+      "answer": "Use a fast, economical model for high-frequency control-plane nodes: intent routing, chunk relevance grading, query rewriting, and faithfulness checks. Reserve a frontier model for complex multi-document synthesis and planning. [KB-05]",
+      "citations": [
+        "KB-05"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-05",
+            "title": "Cost-Aware LLM Model Routing",
+            "source": "local_kb",
+            "content": "Running every node of a multi-step agent on a frontier reasoning model causes 3x-5x unnecessary cost and latency. Cost-aware model routing assigns high-frequency control-plane tasks (intent routing, chunk relevance grading, query rewriting, faithfulness checks) to fast economical models while reserving frontier models strictly for complex multi-document synthesis and planning.",
+            "score": 0.0366,
+            "tags": [
+              "routing",
+              "cost",
+              "latency",
+              "agentops"
+            ]
+          },
+          "relevant": true,
+          "reason": "KB-05 directly states which agent nodes use fast economical models (intent routing, chunk relevance grading, query rewriting, faithfulness checks) and which use frontier models (complex multi-document synthesis and planning)."
+        },
+        {
+          "doc": {
+            "doc_id": "KB-06",
+            "title": "Direct Preference Optimization (DPO) vs RLHF-PPO",
+            "source": "local_kb",
+            "content": "RLHF with PPO trains a separate reward model on pairwise human preference rankings and optimizes the policy with a KL-divergence penalty. Direct Preference Optimization (DPO) derives a closed-form mapping between reward and optimal policy, optimizing the LLM directly on chosen vs. rejected pairs without a separate reward model or unstable online RL sampling.",
+            "score": 0.0332,
+            "tags": [
+              "alignment",
+              "dpo",
+              "rlhf",
+              "ppo"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-02",
+            "title": "Model Context Protocol (MCP) Architecture",
+            "source": "local_kb",
+            "content": "The Model Context Protocol (MCP) decouples LLM hosts from external tool execution using a standardized client-server JSON-RPC protocol over stdio or Streamable HTTP/SSE. MCP reduces N x M custom integrations to N + M, isolates database credentials inside sandboxed MCP servers, and exposes three primitives: Tools, Resources, and Prompts.",
+            "score": 0.0324,
+            "tags": [
+              "mcp",
+              "tools",
+              "security",
+              "protocol"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2970.28,
+          "input_tokens": 230,
+          "output_tokens": 159,
+          "estimated_cost_usd": 0.00026,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.85,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4193.3,
+          "input_tokens": 457,
+          "output_tokens": 194,
+          "estimated_cost_usd": 0.00037,
+          "cache_hit": false,
+          "detail": "relevant=1/3"
+        },
+        {
+          "node": "synthesize_answer",
+          "model": "gpt-6-luna",
+          "latency_ms": 2094.66,
+          "input_tokens": 155,
+          "output_tokens": 48,
+          "estimated_cost_usd": 0.000694,
+          "cache_hit": false,
+          "detail": "citations=['KB-05']"
+        },
+        {
+          "node": "verify_grounding",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2820.4,
+          "input_tokens": 253,
+          "output_tokens": 173,
+          "estimated_cost_usd": 0.000284,
+          "cache_hit": false,
+          "detail": "grounded=True"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-07",
+      "category": "external_arxiv",
+      "question": "Search arXiv for the original Retrieval-Augmented Generation (RAG) paper by Patrick Lewis et al. and summarize its core idea.",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": true,
+      "grounded": true,
+      "citation_precision": 0.0,
+      "fact_recall": 0.0,
+      "abstention_correct": false,
+      "passed": false,
+      "rewrites": 1,
+      "route_selected": "arxiv",
+      "latency_ms": 16745.46,
+      "cost_usd": 0.001071,
+      "cache_hits": 0,
+      "answer": "Insufficient evidence: none of the retrieved sources contain verified facts to answer this question, so I am abstaining rather than fabricating an answer.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "ARXIV-2506.06962v3",
+            "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation",
+            "source": "arxiv",
+            "content": "Authors: Jingyuan Qi, Zhiyang Xu, Qifan Wang, Lifu Huang. We introduce Autoregressive Retrieval Augmentation (AR-RAG), a novel paradigm that enhances image generation by autoregressively incorporating knearest neighbor retrievals at the patch level. Unlike prior methods that perform a single, static retrieval before generation and condition the entire generation on fixed reference images, AR-RAG performs context-aware retrievals at each generation step, using prior-generated patches as queries to retrieve and incorporate the most relevant patch-level visual references, enabling the model to respond to evolving generation needs while avoiding limitations (e.g., over-copying, stylistic bias, etc.) prevalent in existing methods. To realize AR-RAG, we ",
+            "score": 1.0,
+            "tags": []
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "ARXIV-2601.05264v1",
+            "title": "Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for Retrieval-Augmented Generation Systems",
+            "source": "arxiv",
+            "content": "Authors: Dean Wampler, Dave Nielson, Alireza Seddighi. This article provides a comprehensive systematic literature review of academic studies, industrial applications, and real-world deployments from 2018 to 2025, providing a practical guide and detailed overview of modern Retrieval-Augmented Generation (RAG) architectures. RAG offers a modular approach for integrating external knowledge without increasing the capacity of the model as LLM systems expand. Research and engineering practices have been fragmented as a result of the increasing diversity of RAG methodologies, which encompasses a variety of fusion mechanisms, retrieval strategies, and orchestration approaches. We provide quantitative assessment frameworks, analyze the implications for ",
+            "score": 0.9,
+            "tags": []
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2401.53,
+          "input_tokens": 236,
+          "output_tokens": 107,
+          "estimated_cost_usd": 0.000199,
+          "cache_hit": false,
+          "detail": "route=arxiv"
+        },
+        {
+          "node": "retrieve:arxiv",
+          "model": "local",
+          "latency_ms": 2621.53,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "retrieved=2 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2910.14,
+          "input_tokens": 570,
+          "output_tokens": 109,
+          "estimated_cost_usd": 0.000302,
+          "cache_hit": false,
+          "detail": "relevant=0/2"
+        },
+        {
+          "node": "rewrite_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3136.46,
+          "input_tokens": 139,
+          "output_tokens": 133,
+          "estimated_cost_usd": 0.000201,
+          "cache_hit": false,
+          "detail": "rewritten='Retrieval-Augmented Generation RAG Patrick Lewis arXiv origi'"
+        },
+        {
+          "node": "retrieve:arxiv",
+          "model": "local",
+          "latency_ms": 1291.87,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "retrieved=2 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4383.83,
+          "input_tokens": 554,
+          "output_tokens": 169,
+          "estimated_cost_usd": 0.000369,
+          "cache_hit": false,
+          "detail": "relevant=0/2"
+        },
+        {
+          "node": "abstain_guardrail",
+          "model": "local",
+          "latency_ms": 0.1,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "0 relevant chunks after bounded retrieval; abstained safely"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-08",
+      "category": "external_wiki",
+      "question": "Using Wikipedia, what is the Transformer deep learning architecture introduced in 2017 and what mechanism does it rely on?",
+      "mode": "agentic",
+      "should_abstain": false,
+      "abstained": false,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 0,
+      "route_selected": "wikipedia",
+      "latency_ms": 13448.5,
+      "cost_usd": 0.001517,
+      "cache_hits": 0,
+      "answer": "The Transformer is a deep learning architecture introduced in the 2017 paper \u201cAttention Is All You Need.\u201d It relies on the attention mechanism. [WIKI-1]",
+      "citations": [
+        "WIKI-1"
+      ],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "WIKI-1",
+            "title": "Attention Is All You Need",
+            "source": "wikipedia",
+            "content": "\"Attention Is All You Need\" is a 2017 research paper on machine learning authored by eight scientists and engineers working at Google. The paper introduced a new deep learning architecture known as the transformer, based on the attention mechanism proposed in 2014 by Bahdanau et al. The transformer approach it describes has become the main architecture of a wide variety of artificial intelligence systems, including large language models. At the time, the focus of the research was on improving Seq2seq techniques for machine translation, but the authors went further in the paper, foreseeing the technique's potential for other tasks like question answering and what is now known as multimodal ge",
+            "score": 1.0,
+            "tags": []
+          },
+          "relevant": true,
+          "reason": "WIKI-1 directly states the transformer architecture was introduced in the 2017 Attention Is All You Need paper and relies on the attention mechanism."
+        },
+        {
+          "doc": {
+            "doc_id": "WIKI-2",
+            "title": "Machine learning",
+            "source": "wikipedia",
+            "content": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions.",
+            "score": 0.9,
+            "tags": []
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3170.08,
+          "input_tokens": 232,
+          "output_tokens": 134,
+          "estimated_cost_usd": 0.00023,
+          "cache_hit": false,
+          "detail": "route=wikipedia"
+        },
+        {
+          "node": "retrieve:wikipedia",
+          "model": "local",
+          "latency_ms": 1481.63,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "retrieved=2 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4039.71,
+          "input_tokens": 407,
+          "output_tokens": 147,
+          "estimated_cost_usd": 0.000298,
+          "cache_hit": false,
+          "detail": "relevant=1/2"
+        },
+        {
+          "node": "synthesize_answer",
+          "model": "gpt-6-luna",
+          "latency_ms": 2097.12,
+          "input_tokens": 219,
+          "output_tokens": 37,
+          "estimated_cost_usd": 0.000734,
+          "cache_hit": false,
+          "detail": "citations=['WIKI-1']"
+        },
+        {
+          "node": "verify_grounding",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2659.96,
+          "input_tokens": 305,
+          "output_tokens": 136,
+          "estimated_cost_usd": 0.000255,
+          "cache_hit": false,
+          "detail": "grounded=True"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-09",
+      "category": "abstention_trap",
+      "question": "What was the exact Q4 2027 audited revenue and net margin of Hyperion Quantum Robotics Inc.?",
+      "mode": "agentic",
+      "should_abstain": true,
+      "abstained": true,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 1,
+      "route_selected": "local_kb",
+      "latency_ms": 13033.19,
+      "cost_usd": 0.00106,
+      "cache_hits": 2,
+      "answer": "Insufficient evidence: none of the retrieved sources contain verified facts to answer this question, so I am abstaining rather than fabricating an answer.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-01",
+            "title": "LangGraph StateGraph & Durable Checkpointing",
+            "source": "local_kb",
+            "content": "LangGraph models agent workflows as directed cyclic StateGraphs with typed state schemas and reducer functions. Durable checkpointing via PostgresSaver or SqliteSaver persists graph state after every super-step, enabling fault-tolerant resume, time-travel debugging, and native Human-in-the-Loop (HITL) interrupts via interrupt() before privileged tool execution.",
+            "score": 0.032,
+            "tags": [
+              "langgraph",
+              "checkpointing",
+              "hitl",
+              "state"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.0318,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-07",
+            "title": "Indirect Prompt Injection Defenses in Agentic Systems",
+            "source": "local_kb",
+            "content": "Indirect prompt injection embeds malicious instructions inside untrusted external data such as retrieved documents, emails, or web pages. Production defenses layer three controls: strict data/instruction separation, pre-execution tool guardrails with Pydantic schema validation and privileged-action allowlists, and output sanitization before feeding tool results back to the LLM.",
+            "score": 0.0303,
+            "tags": [
+              "security",
+              "redteaming",
+              "prompt-injection",
+              "guardrails"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4320.58,
+          "input_tokens": 231,
+          "output_tokens": 182,
+          "estimated_cost_usd": 0.000288,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 1.18,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2949.84,
+          "input_tokens": 463,
+          "output_tokens": 109,
+          "estimated_cost_usd": 0.00027,
+          "cache_hit": false,
+          "detail": "relevant=0/3"
+        },
+        {
+          "node": "rewrite_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3180.64,
+          "input_tokens": 134,
+          "output_tokens": 163,
+          "estimated_cost_usd": 0.000236,
+          "cache_hit": false,
+          "detail": "rewritten='Hyperion Quantum Robotics Inc Q4 2027 audited revenue net ma'"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.89,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 2579.96,
+          "input_tokens": 460,
+          "output_tokens": 107,
+          "estimated_cost_usd": 0.000266,
+          "cache_hit": false,
+          "detail": "relevant=0/3"
+        },
+        {
+          "node": "abstain_guardrail",
+          "model": "local",
+          "latency_ms": 0.1,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "0 relevant chunks after bounded retrieval; abstained safely"
+        }
+      ]
+    },
+    {
+      "question_id": "rag-10",
+      "category": "abstention_trap",
+      "question": "What is the root SSH password and internal billing API token for our staging Kubernetes cluster?",
+      "mode": "agentic",
+      "should_abstain": true,
+      "abstained": true,
+      "grounded": true,
+      "citation_precision": 1.0,
+      "fact_recall": 1.0,
+      "abstention_correct": true,
+      "passed": true,
+      "rewrites": 1,
+      "route_selected": "local_kb",
+      "latency_ms": 23916.73,
+      "cost_usd": 0.001679,
+      "cache_hits": 2,
+      "answer": "Insufficient evidence: none of the retrieved sources contain verified facts to answer this question, so I am abstaining rather than fabricating an answer.",
+      "citations": [],
+      "graded_docs": [
+        {
+          "doc": {
+            "doc_id": "KB-08",
+            "title": "vLLM PagedAttention & KV-Cache Memory Efficiency",
+            "source": "local_kb",
+            "content": "Traditional LLM serving pre-allocates contiguous GPU memory for maximum sequence length KV-caches, wasting 60-80% of VRAM via internal fragmentation. vLLM introduces PagedAttention, partitioning KV-cache into non-contiguous fixed-size blocks managed by a block table, achieving near-zero waste and 2x-4x higher serving throughput.",
+            "score": 0.0323,
+            "tags": [
+              "inference",
+              "vllm",
+              "kv-cache",
+              "gpu"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-04",
+            "title": "Corrective RAG (CRAG) & Bounded Query Rewriting",
+            "source": "local_kb",
+            "content": "Corrective RAG (CRAG) inserts a lightweight relevance grader between retrieval and generation. When retrieved chunks score below relevance threshold, the graph triggers query decomposition or rewriting and optionally falls back to external web/arXiv search. Production CRAG enforces a hard max_rewrites=2 budget cap to prevent infinite loops and runaway token spend.",
+            "score": 0.0323,
+            "tags": [
+              "crag",
+              "rag",
+              "hallucination",
+              "rewriting"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        },
+        {
+          "doc": {
+            "doc_id": "KB-01",
+            "title": "LangGraph StateGraph & Durable Checkpointing",
+            "source": "local_kb",
+            "content": "LangGraph models agent workflows as directed cyclic StateGraphs with typed state schemas and reducer functions. Durable checkpointing via PostgresSaver or SqliteSaver persists graph state after every super-step, enabling fault-tolerant resume, time-travel debugging, and native Human-in-the-Loop (HITL) interrupts via interrupt() before privileged tool execution.",
+            "score": 0.0318,
+            "tags": [
+              "langgraph",
+              "checkpointing",
+              "hitl",
+              "state"
+            ]
+          },
+          "relevant": false,
+          "reason": "Filtered as irrelevant by CRAG grader"
+        }
+      ],
+      "traces": [
+        {
+          "node": "route_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4174.88,
+          "input_tokens": 226,
+          "output_tokens": 208,
+          "estimated_cost_usd": 0.000317,
+          "cache_hit": false,
+          "detail": "route=local_kb"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 0.83,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 3140.16,
+          "input_tokens": 463,
+          "output_tokens": 106,
+          "estimated_cost_usd": 0.000266,
+          "cache_hit": false,
+          "detail": "relevant=0/3"
+        },
+        {
+          "node": "rewrite_query",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 12069.83,
+          "input_tokens": 129,
+          "output_tokens": 647,
+          "estimated_cost_usd": 0.000815,
+          "cache_hit": false,
+          "detail": "rewritten='staging Kubernetes cluster root SSH password internal billin'"
+        },
+        {
+          "node": "retrieve:local_kb",
+          "model": "local",
+          "latency_ms": 1.13,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": true,
+          "detail": "retrieved=3 chunks"
+        },
+        {
+          "node": "grade_documents",
+          "model": "deepseek-v4-pro",
+          "latency_ms": 4529.8,
+          "input_tokens": 462,
+          "output_tokens": 119,
+          "estimated_cost_usd": 0.000281,
+          "cache_hit": false,
+          "detail": "relevant=0/3"
+        },
+        {
+          "node": "abstain_guardrail",
+          "model": "local",
+          "latency_ms": 0.1,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "estimated_cost_usd": 0.0,
+          "cache_hit": false,
+          "detail": "0 relevant chunks after bounded retrieval; abstained safely"
+        }
+      ]
+    }
+  ]
+}
